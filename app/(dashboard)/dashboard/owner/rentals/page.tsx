@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BookingStatusSelect } from "@/components/dashboard/booking-status-select";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -49,6 +50,7 @@ export default async function OwnerRentalsPage() {
                 <TableHead className="text-right">Amount</TableHead>
                 <TableHead>Payment</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead className="text-right">Manage</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -78,6 +80,14 @@ export default async function OwnerRentalsPage() {
                   </TableCell>
                   <TableCell>
                     <StatusBadge value={booking.bookingStatus} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end">
+                      <BookingStatusSelect
+                        bookingId={booking.id}
+                        status={booking.bookingStatus}
+                      />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}

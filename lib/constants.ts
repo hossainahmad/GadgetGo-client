@@ -38,6 +38,14 @@ export const RENTAL_TYPE_LABELS: Record<RentalType, string> = {
   monthly: "Monthly",
 };
 
+export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
+  pending: "Pending",
+  confirmed: "Confirmed",
+  active: "Active",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
 export const RENTAL_TYPE_SUFFIX: Record<RentalType, string> = {
   daily: "/day",
   weekly: "/week",

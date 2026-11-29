@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BookingStatusSelect } from "@/components/dashboard/booking-status-select";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -39,12 +40,13 @@ export default async function AdminRentalsPage() {
               <TableHead className="text-right">Amount</TableHead>
               <TableHead>Payment</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead className="text-right">Manage</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="py-12 text-center text-sm text-steel">
+                <TableCell colSpan={8} className="py-12 text-center text-sm text-steel">
                   No bookings recorded yet.
                 </TableCell>
               </TableRow>
@@ -65,6 +67,14 @@ export default async function AdminRentalsPage() {
                   </TableCell>
                   <TableCell>
                     <StatusBadge value={booking.bookingStatus} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end">
+                      <BookingStatusSelect
+                        bookingId={booking.id}
+                        status={booking.bookingStatus}
+                      />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
