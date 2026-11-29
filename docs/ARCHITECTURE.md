@@ -260,20 +260,30 @@ app/
 
 | Risk | Mitigation |
 | --- | --- |
-| Cookie dropped cross-site | `SameSite=None; Secure` in production |
-| CORS failure | `origin: [CLIENT_URL]`, `credentials: true`, never `*` |
+| Cookie dropped cross-site | The app proxies `/api/*` to Express (see `next.config.ts`), so the JWT cookie is set on the app's own origin. `SameSite=None; Secure` is still used in production. |
+| CORS failure | Browser calls are same-origin via the rewrite; the API still allows `CLIENT_URL` with credentials for any direct call |
 | Webhook never fires | Register the deployed URL in the Stripe dashboard; keep the success-page fallback |
-| Google OAuth mismatch | Redirect URI must be `SERVER_URL/api/auth/callback/google` |
+| Google OAuth mismatch | Redirect URI must be `BETTER_AUTH_URL/api/auth/callback/google`, where `BETTER_AUTH_URL` is the deployed **client** URL |
 | BetterAuth origin rejection | `trustedOrigins` includes the Vercel URL |
 | Session lost on refresh | Cookie-based JWT, verified by middleware |
+
+> **Why the rewrite matters:** cookies are scoped by host, not port. On
+> `localhost` a cookie set by port 5000 is also sent to port 3000, which hides
+> the problem in development. On `app.vercel.app` ↔ `api.onrender.com` it is
+> not, so `proxy.ts` and server components would see an anonymous request. The
+> rewrite makes the API first-party in both environments.
 
 ## 10. Environment variables
 
 **client `.env.local`**
 
 ```
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-NEXT_PUBLIC_AUTH_URL=http://localhost:5000
+# Relative: browser calls are proxied by the Next.js rewrite
+NEXT_PUBLIC_API_URL=/api
+# Public origin of this app
+NEXT_PUBLIC_AUTH_URL=http://localhost:3000
+# Server-only Express origin used by the rewrite and server components
+API_ORIGIN=http://localhost:5000
 ```
 
 **server `.env`**
@@ -283,7 +293,8 @@ PORT=5000
 NODE_ENV=development
 MONGODB_URI=
 BETTER_AUTH_SECRET=
-BETTER_AUTH_URL=http://localhost:5000
+# The client app URL: /api/auth/* is proxied from there to this server
+BETTER_AUTH_URL=http://localhost:3000
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 STRIPE_SECRET_KEY=

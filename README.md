@@ -32,11 +32,19 @@ see the `GadgetGo-server` repository.
 ### Environment
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
-NEXT_PUBLIC_AUTH_URL=http://localhost:5000
+# Browser calls — relative, proxied by the Next.js rewrite
+NEXT_PUBLIC_API_URL=/api
+# Public origin of this app
+NEXT_PUBLIC_AUTH_URL=http://localhost:3000
+# Server-only Express origin (no /api suffix)
+API_ORIGIN=http://localhost:5000
 ```
 
-Both are inlined at build time, so a redeploy is required after changing them.
+The rewrite in `next.config.ts` forwards `/api/*` to `API_ORIGIN`, so the JWT
+cookie is first-party. This matters in production: cookies are scoped by host,
+not port, so a cookie set by `api.onrender.com` is never sent to
+`app.vercel.app`. All three values are read at build time, so redeploy after
+changing them.
 
 ## Scripts
 
@@ -76,13 +84,22 @@ are shareable. All filtering, sorting, and pagination happen on the server.
 /login  /register  /auth/callback
 /payment/success  /payment/cancel
 /dashboard/customer/{rentals,favorites,profile}
+/dashboard/owner                  Overview + analytics
 /dashboard/owner/{add-equipment,equipment,rentals,profile}
 /dashboard/owner/equipment/[id]/edit
+/dashboard/admin                  Overview + analytics
 /dashboard/admin/{users,equipment,rentals,profile}
+/dashboard/admin/equipment/[id]/edit
 ```
 
 ## Deployment
 
-Deploy to Vercel and set both `NEXT_PUBLIC_*` variables in the project settings.
-Point them at the deployed API origin, then update the API's `CLIENT_URL` to the
-Vercel domain and redeploy the server.
+Deploy the client to Vercel and the API to Render (or any Node host).
+
+1. Vercel: `NEXT_PUBLIC_API_URL=/api`, `NEXT_PUBLIC_AUTH_URL=https://your-app.vercel.app`, `API_ORIGIN=https://your-api.onrender.com`.
+2. Server: `CLIENT_URL=https://your-app.vercel.app` and `BETTER_AUTH_URL=https://your-app.vercel.app`.
+3. Google OAuth redirect URI: `https://your-app.vercel.app/api/auth/callback/google`.
+4. Stripe webhook: `https://your-api.onrender.com/api/payments/webhook`.
+
+The Vercel rewrite proxies `/api/*` to Render, so the browser never makes a
+cross-origin request and the session cookie survives a refresh.

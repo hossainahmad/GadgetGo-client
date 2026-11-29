@@ -1,10 +1,25 @@
-const RAW_API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+/**
+ * Browser calls go through the Next.js rewrite at `/api/*`, so the JWT cookie
+ * stays first-party. See `next.config.ts`.
+ */
+const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
-export const API_URL = RAW_API_URL.replace(/\/$/, "");
+export const API_URL = RAW_API_URL.replace(/\/$/, "") || "/api";
+
+/** Same origin as the app; BetterAuth requests are proxied like everything else. */
 export const AUTH_URL = (
-  process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:5000"
+  process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
+
+/**
+ * Server components cannot fetch a relative URL, and they must reach Express
+ * directly. `API_ORIGIN` is a server-only variable.
+ */
+const SERVER_ORIGIN = (
+  process.env.API_ORIGIN ?? "http://localhost:5000"
+).replace(/\/$/, "");
+
+const SERVER_API_URL = `${SERVER_ORIGIN}/api`;
 
 export class ApiRequestError extends Error {
   readonly status: number;
@@ -92,7 +107,7 @@ export async function apiServer<T>(
   const cookie = cookieStore.toString();
   const { revalidate } = options;
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(`${SERVER_API_URL}${path}`, {
     ...buildInit(options),
     headers: {
       ...(options.body !== undefined

@@ -1,5 +1,17 @@
 import type { NextConfig } from "next";
 
+/**
+ * The Express API is proxied under the app's own origin. This keeps the JWT
+ * cookie first-party: a cookie set by `api.example.com` is never sent to
+ * `app.example.com`, so a cross-origin API would break `proxy.ts` and every
+ * server component after a refresh in production. `API_ORIGIN` is server-only
+ * (no NEXT_PUBLIC_ prefix) and is read at build time.
+ */
+const apiOrigin = (process.env.API_ORIGIN ?? "http://localhost:5000").replace(
+  /\/$/,
+  "",
+);
+
 const nextConfig: NextConfig = {
   // Kept off deliberately: this app is almost entirely request-dependent
   // (cookies + searchParams on nearly every route). Cache Components would
@@ -19,6 +31,14 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${apiOrigin}/api/:path*`,
+      },
+    ];
   },
 };
 
