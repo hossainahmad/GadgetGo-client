@@ -149,10 +149,17 @@ export default async function EquipmentDetailPage({
               <p className="overline">
                 {CATEGORY_LABELS[equipment.category]}
               </p>
-              <StatusBadge
-                value={equipment.quantity > 0 ? "approved" : "rejected"}
-                label={equipment.quantity > 0 ? "Available" : "Unavailable"}
-              />
+              {equipment.status !== "approved" ? (
+                <StatusBadge
+                  value={equipment.status}
+                  label={`${equipment.status} — not public`}
+                />
+              ) : (
+                <StatusBadge
+                  value={equipment.quantity > 0 ? "approved" : "rejected"}
+                  label={equipment.quantity > 0 ? "Available" : "Unavailable"}
+                />
+              )}
             </div>
 
             <h1 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
