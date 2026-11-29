@@ -73,12 +73,14 @@ export const DASHBOARD_NAV: Record<
     { href: "/dashboard/customer/profile", label: "Profile" },
   ],
   owner: [
+    { href: "/dashboard/owner", label: "Overview" },
     { href: "/dashboard/owner/add-equipment", label: "Add Equipment" },
     { href: "/dashboard/owner/equipment", label: "My Equipment" },
     { href: "/dashboard/owner/rentals", label: "My Equipment Rental" },
     { href: "/dashboard/owner/profile", label: "My Profile" },
   ],
   admin: [
+    { href: "/dashboard/admin", label: "Overview" },
     { href: "/dashboard/admin/users", label: "All Users" },
     { href: "/dashboard/admin/equipment", label: "All Equipment" },
     { href: "/dashboard/admin/rentals", label: "All Rentals" },
@@ -88,6 +90,6 @@ export const DASHBOARD_NAV: Record<
 
 export const DASHBOARD_HOME: Record<Role, string> = {
   customer: "/dashboard/customer/rentals",
-  owner: "/dashboard/owner/equipment",
-  admin: "/dashboard/admin/users",
+  owner: "/dashboard/owner",
+  admin: "/dashboard/admin",
 };
