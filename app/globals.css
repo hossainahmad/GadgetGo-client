@@ -1,26 +1,214 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-display);
+
+  /* GadgetGo palette */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-steel: var(--steel);
+  --color-moss: var(--moss);
+  --color-amber: var(--amber);
+  --color-rust: var(--rust);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Industrial Spec Sheet */
+  --ink: #0e1116;
+  --ink-soft: #2a3038;
+  --paper: #f6f4ef;
+  --signal: #ff4d1c;
+  --signal-ink: #1a0b05;
+  --steel: #6b7178;
+  --moss: #2f6b4f;
+  --amber: #b4741a;
+  --rust: #a32c1e;
+
+  --background: #f6f4ef;
+  --foreground: #0e1116;
+  --card: #ffffff;
+  --card-foreground: #0e1116;
+  --popover: #ffffff;
+  --popover-foreground: #0e1116;
+  --primary: #ff4d1c;
+  --primary-foreground: #1a0b05;
+  --secondary: #edeae2;
+  --secondary-foreground: #0e1116;
+  --muted: #edeae2;
+  --muted-foreground: #6b7178;
+  --accent: #edeae2;
+  --accent-foreground: #0e1116;
+  --destructive: #a32c1e;
+  --border: #dfdcd4;
+  --input: #dfdcd4;
+  --ring: #ff4d1c;
+
+  --chart-1: #ff4d1c;
+  --chart-2: #0e1116;
+  --chart-3: #2f6b4f;
+  --chart-4: #b4741a;
+  --chart-5: #8a9199;
+
+  --radius: 0.5rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e1116;
+  --sidebar-primary: #ff4d1c;
+  --sidebar-primary-foreground: #1a0b05;
+  --sidebar-accent: #edeae2;
+  --sidebar-accent-foreground: #0e1116;
+  --sidebar-border: #dfdcd4;
+  --sidebar-ring: #ff4d1c;
+}
+
+.dark {
+  --background: #0e1116;
+  --foreground: #f6f4ef;
+  --card: #161b22;
+  --card-foreground: #f6f4ef;
+  --popover: #161b22;
+  --popover-foreground: #f6f4ef;
+  --primary: #ff4d1c;
+  --primary-foreground: #1a0b05;
+  --secondary: #2a3038;
+  --secondary-foreground: #f6f4ef;
+  --muted: #2a3038;
+  --muted-foreground: #9aa1a9;
+  --accent: #2a3038;
+  --accent-foreground: #f6f4ef;
+  --destructive: #e0563f;
+  --border: #2a3038;
+  --input: #2a3038;
+  --ring: #ff4d1c;
+  --sidebar: #161b22;
+  --sidebar-foreground: #f6f4ef;
+  --sidebar-primary: #ff4d1c;
+  --sidebar-primary-foreground: #1a0b05;
+  --sidebar-accent: #2a3038;
+  --sidebar-accent-foreground: #f6f4ef;
+  --sidebar-border: #2a3038;
+  --sidebar-ring: #ff4d1c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--signal-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Mono overline used above every section heading: "01 — FEATURED" */
+  .overline {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-steel;
+  }
+
+  /* Display heading, identical on every page */
+  .heading-display {
+    @apply font-display font-semibold tracking-[-0.02em] text-balance;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .container-gg {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+  }
+
+  .hairline {
+    @apply border-t border-border;
+  }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .line-clamp-2-safe {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
