@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GadgetGo — Client
 
-## Getting Started
+Next.js 16 (App Router) frontend for the GadgetGo equipment rental marketplace.
 
-First, run the development server:
+> Planning docs live in [`docs/`](./docs): [`ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+> and [`DESIGN-SYSTEM.md`](./docs/DESIGN-SYSTEM.md).
+
+## Stack
+
+| Concern | Choice |
+| --- | --- |
+| Framework | Next.js 16.4 (App Router, Turbopack) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 |
+| Components | shadcn/ui (`base-nova` style, Base UI primitives) |
+| Motion | Framer Motion |
+| Auth client | `better-auth/react` |
+| Icons | lucide-react |
+| Toasts | sonner |
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Runs on <http://localhost:3000>. The API must be running separately —
+see the `GadgetGo-server` repository.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_AUTH_URL=http://localhost:5000
+```
 
-## Learn More
+Both are inlined at build time, so a redeploy is required after changing them.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture notes
 
-## Deploy on Vercel
+**Auth.** BetterAuth runs inside the Express API. After a successful sign-in the
+client calls `POST /api/session/token`, which sets an `httpOnly` JWT cookie
+(`gg_token`). Every subsequent request relies on that cookie — which is why a
+refresh on a private route never bounces you back to `/login`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Route protection.** `proxy.ts` (Next.js 16 renamed `middleware.ts` to `proxy.ts`)
+performs an *optimistic* check: it decodes the role from the cookie to redirect
+early. It does not verify the signature, because the secret never reaches the
+Edge runtime. Express verifies the token on every protected endpoint.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Server components** forward the incoming cookie to the API via
+`apiServer()` in `lib/api.ts`. Without that, every server-rendered request would
+look anonymous.
+
+**Filtering** on `/equipment` lives in the URL, so filters survive refresh and
+are shareable. All filtering, sorting, and pagination happen on the server.
+
+## Routes
+
+```
+/                              Home
+/equipment                     All equipment (search, filter, sort)
+/equipment/[id]                Details + booking (requires sign-in)
+/about  /contact  /how-it-works
+/login  /register  /auth/callback
+/payment/success  /payment/cancel
+/dashboard/customer/{rentals,favorites,profile}
+/dashboard/owner/{add-equipment,equipment,rentals,profile}
+/dashboard/owner/equipment/[id]/edit
+/dashboard/admin/{users,equipment,rentals,profile}
+```
+
+## Deployment
+
+Deploy to Vercel and set both `NEXT_PUBLIC_*` variables in the project settings.
+Point them at the deployed API origin, then update the API's `CLIENT_URL` to the
+Vercel domain and redeploy the server.
