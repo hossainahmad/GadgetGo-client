@@ -27,8 +27,18 @@ import type { Equipment } from "@/lib/types";
 
 const CONDITIONS = ["new", "excellent", "good", "fair"];
 
-export function EquipmentForm({ initial }: { initial?: Equipment }) {
+export function EquipmentForm({
+  initial,
+  variant = "owner",
+}: {
+  initial?: Equipment;
+  variant?: "owner" | "admin";
+}) {
   const router = useRouter();
+  const isAdmin = variant === "admin";
+  const listHref = isAdmin
+    ? "/dashboard/admin/equipment"
+    : "/dashboard/owner/equipment";
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState(initial?.name ?? "");
@@ -107,12 +117,16 @@ export function EquipmentForm({ initial }: { initial?: Equipment }) {
     try {
       if (initial) {
         await apiClient(`/equipment/${initial.id}`, { method: "PATCH", body });
-        toast.success("Listing updated — it is back in the review queue");
+        toast.success(
+          isAdmin
+            ? "Listing updated"
+            : "Listing updated — it is back in the review queue",
+        );
       } else {
         await apiClient("/equipment", { method: "POST", body });
         toast.success("Listing submitted for review");
       }
-      router.push("/dashboard/owner/equipment");
+      router.push(listHref);
       router.refresh();
     } catch (error) {
       toast.error(
@@ -304,7 +318,9 @@ export function EquipmentForm({ initial }: { initial?: Equipment }) {
           {saving ? "Saving…" : initial ? "Update listing" : "Submit for review"}
         </Button>
         <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
-          New and edited listings are reviewed before going live
+          {isAdmin
+            ? "Admin edits publish immediately"
+            : "New and edited listings are reviewed before going live"}
         </p>
       </div>
     </form>

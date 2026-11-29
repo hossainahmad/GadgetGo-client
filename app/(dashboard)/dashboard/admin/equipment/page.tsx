@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApprovalActions } from "@/components/dashboard/approval-actions";
+import { DeleteEquipmentButton } from "@/components/dashboard/delete-equipment-button";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -19,7 +20,7 @@ export const metadata: Metadata = { title: "All equipment" };
 
 export default async function AdminEquipmentPage() {
   const data = await apiServerSafe<{ items: Equipment[] }>(
-    "/equipment?limit=60&sort=newest",
+    "/equipment/admin/all",
   );
   const items = data?.items ?? [];
 
@@ -48,12 +49,13 @@ export default async function AdminEquipmentPage() {
               <TableHead className="text-right">Rate</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">Decision</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-12 text-center text-sm text-steel">
+                <TableCell colSpan={7} className="py-12 text-center text-sm text-steel">
                   No listings yet.
                 </TableCell>
               </TableRow>
@@ -85,6 +87,20 @@ export default async function AdminEquipmentPage() {
                   </TableCell>
                   <TableCell>
                     <ApprovalActions equipment={item} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex items-center justify-end gap-3">
+                      <Link
+                        href={`/dashboard/admin/equipment/${item.id}/edit`}
+                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:text-signal"
+                      >
+                        Update
+                      </Link>
+                      <DeleteEquipmentButton
+                        equipmentId={item.id}
+                        name={item.name}
+                      />
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
