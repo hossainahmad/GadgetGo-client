@@ -87,7 +87,7 @@ export default async function EquipmentPage({
       </header>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[260px_1fr]">
-        <EquipmentFilters initial={filters} />
+        <EquipmentFilters key={query.toString()} initial={filters} />
 
         <div>
           {items.length > 0 ? (

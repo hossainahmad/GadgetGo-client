@@ -187,9 +187,15 @@ export function BookingDialog({
               min={1}
               max={equipment.quantity}
               value={quantity}
-              onChange={(event) =>
-                setQuantity(Math.max(1, Number(event.target.value) || 1))
-              }
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                setQuantity(
+                  Math.min(
+                    equipment.quantity,
+                    Math.max(1, Number.isFinite(next) ? Math.floor(next) : 1),
+                  ),
+                );
+              }}
               className="h-9"
               required
             />

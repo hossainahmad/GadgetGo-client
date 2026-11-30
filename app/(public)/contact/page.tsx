@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -56,58 +57,7 @@ export default function ContactPage() {
 
         <div className="border border-border bg-card p-6 md:p-8">
           <p className="overline">Send a message</p>
-          <form className="mt-4 space-y-4">
-            <div className="space-y-1.5">
-              <label
-                htmlFor="contact-name"
-                className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
-              >
-                Name
-              </label>
-              <input
-                id="contact-name"
-                className="h-10 w-full border border-input bg-background px-3 text-sm outline-none focus:border-signal"
-                placeholder="Your name"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label
-                htmlFor="contact-email"
-                className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
-              >
-                Email
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                className="h-10 w-full border border-input bg-background px-3 text-sm outline-none focus:border-signal"
-                placeholder="you@example.com"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label
-                htmlFor="contact-message"
-                className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={5}
-                className="w-full border border-input bg-background px-3 py-2 text-sm outline-none focus:border-signal"
-                placeholder="How can we help?"
-              />
-            </div>
-            <button
-              type="button"
-              className="h-10 w-full bg-primary font-mono text-[11px] uppercase tracking-[0.1em] text-primary-foreground hover:bg-primary/85"
-            >
-              Send message
-            </button>
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
-              Form is a visual placeholder — wire it to an endpoint before launch
-            </p>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </div>

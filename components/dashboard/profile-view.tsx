@@ -44,7 +44,16 @@ export async function ProfileView({ heading }: { heading?: string }) {
         </div>
       </div>
 
-      <ProfileForm user={data.user} />
+      <ProfileForm
+        key={[
+          data.user.id,
+          data.user.name,
+          data.user.phone ?? "",
+          data.user.address ?? "",
+          data.user.image ?? "",
+        ].join("|")}
+        user={data.user}
+      />
     </div>
   );
 }
