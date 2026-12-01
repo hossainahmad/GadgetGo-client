@@ -17,17 +17,17 @@ export async function ProfileView({ heading }: { heading?: string }) {
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Account</p>
         <h1 className="heading-display mt-2">{heading ?? "Profile"}</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Your details are pre-filled into the booking form and shared with an
           owner once they confirm a rental.
         </p>
       </header>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4 border border-border bg-card p-5">
-        <span className="grid size-14 place-items-center border border-border bg-ink font-mono text-sm text-paper">
+      <div className="mt-6 flex flex-wrap items-center gap-4 card-gg p-5">
+        <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-ink font-display text-base font-bold text-white">
           {data.user.name.slice(0, 2).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -38,7 +38,7 @@ export async function ProfileView({ heading }: { heading?: string }) {
         </div>
         <div className="ml-auto flex items-center gap-3">
           <StatusBadge value="approved" label={data.user.role} />
-          <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+          <span className="text-sm font-medium text-ink">
             Joined {formatDate(data.user.createdAt ?? new Date())}
           </span>
         </div>

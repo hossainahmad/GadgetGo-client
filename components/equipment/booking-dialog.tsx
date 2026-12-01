@@ -135,10 +135,10 @@ export function BookingDialog({
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <p className="overline">Reserve</p>
-          <DialogTitle className="font-display text-xl tracking-[-0.01em]">
+          <DialogTitle className="font-display text-xl font-bold tracking-[-0.02em]">
             {equipment.name}
           </DialogTitle>
-          <DialogDescription className="text-sm text-steel">
+          <DialogDescription className="text-base text-steel">
             {formatPrice(equipment.price)} per {equipment.rentalType.replace("ly", "")} ·
             {" "}
             {equipment.quantity} in stock
@@ -148,7 +148,7 @@ export function BookingDialog({
         <form onSubmit={handleCheckout} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="start" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+              <Label htmlFor="start" className="text-sm font-medium text-ink">
                 Start date
               </Label>
               <Input
@@ -157,12 +157,11 @@ export function BookingDialog({
                 value={startDate}
                 min={toInputDate(today)}
                 onChange={(event) => setStartDate(event.target.value)}
-                className="h-9"
                 required
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="end" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+              <Label htmlFor="end" className="text-sm font-medium text-ink">
                 End date
               </Label>
               <Input
@@ -171,14 +170,13 @@ export function BookingDialog({
                 value={endDate}
                 min={startDate}
                 onChange={(event) => setEndDate(event.target.value)}
-                className="h-9"
                 required
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="quantity" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="quantity" className="text-sm font-medium text-ink">
               Quantity
             </Label>
             <Input
@@ -196,13 +194,12 @@ export function BookingDialog({
                   ),
                 );
               }}
-              className="h-9"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="contact" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="contact" className="text-sm font-medium text-ink">
               Contact number
             </Label>
             <Input
@@ -210,13 +207,12 @@ export function BookingDialog({
               value={contactNumber}
               onChange={(event) => setContactNumber(event.target.value)}
               placeholder="+880 1XXX XXXXXX"
-              className="h-9"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="address" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="address" className="text-sm font-medium text-ink">
               Delivery address
             </Label>
             <Input
@@ -224,13 +220,12 @@ export function BookingDialog({
               value={deliveryAddress}
               onChange={(event) => setDeliveryAddress(event.target.value)}
               placeholder="House, road, area, city"
-              className="h-9"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="notes" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="notes" className="text-sm font-medium text-ink">
               Additional notes
             </Label>
             <Textarea
@@ -251,7 +246,7 @@ export function BookingDialog({
             ) : quoteError ? (
               <p className="text-sm text-rust">{quoteError}</p>
             ) : quote ? (
-              <dl className="space-y-1.5 text-sm">
+              <dl className="space-y-2 text-base">
                 <div className="flex justify-between">
                   <dt className="text-steel">
                     {formatPrice(quote.unitPrice)} × {quote.durationUnits}{" "}
@@ -270,7 +265,7 @@ export function BookingDialog({
                     {formatPrice(quote.total, true)}
                   </dd>
                 </div>
-                <p className="pt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                <p className="pt-1 text-xs text-steel">
                   {quote.available} available for these dates
                 </p>
               </dl>
@@ -282,12 +277,12 @@ export function BookingDialog({
           <Button
             type="submit"
             size="lg"
-            className="h-10 w-full font-mono text-[11px] uppercase tracking-[0.1em]"
+            className="h-12 w-full text-base"
             disabled={submitting || !quote || Boolean(quoteError)}
           >
             {submitting ? "Opening checkout…" : "Continue to payment"}
           </Button>
-          <p className="text-center font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+          <p className="text-center text-xs text-steel">
             Secured by Stripe · You will be redirected
           </p>
         </form>

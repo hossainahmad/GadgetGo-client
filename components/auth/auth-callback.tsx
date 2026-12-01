@@ -46,26 +46,22 @@ export function AuthCallback({ redirectTo }: { redirectTo?: string }) {
 
   return (
     <div className="grid min-h-dvh place-items-center bg-paper px-6">
-      <div className="flex flex-col items-center gap-4 text-center">
+      <div className="flex flex-col items-center gap-3 text-center">
         {failed ? (
           <>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-rust">
-              Sign-in failed
-            </p>
-            <p className="max-w-sm text-sm text-steel">{failed}</p>
+            <p className="text-[0.82rem] font-semibold text-rust">Sign-in failed</p>
+            <p className="max-w-sm text-base leading-relaxed text-steel">{failed}</p>
             <a
               href="/login"
-              className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink underline decoration-signal decoration-2 underline-offset-4"
+              className="text-base font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4"
             >
               Back to login
             </a>
           </>
         ) : (
           <>
-            <Loader2 className="size-5 animate-spin text-signal" />
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
-              Completing sign-in…
-            </p>
+            <Loader2 className="size-6 animate-spin text-signal" />
+            <p className="text-base font-medium text-ink">Completing sign-in…</p>
           </>
         )}
       </div>

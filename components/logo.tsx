@@ -16,30 +16,17 @@ export function Logo({
     >
       <span
         className={cn(
-          "relative grid size-8 shrink-0 place-items-center overflow-hidden border",
-          invert ? "border-paper/30 bg-paper" : "border-ink bg-ink",
+          "grid size-9 shrink-0 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6",
+          invert ? "bg-paper text-ink" : "bg-signal text-white",
         )}
       >
-        <span
-          aria-hidden
-          className="absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(45deg, var(--signal) 0 2px, transparent 2px 7px)",
-          }}
-        />
-        <span
-          className={cn(
-            "relative font-mono text-[12px] font-bold leading-none tracking-tight",
-            invert ? "text-ink" : "text-paper",
-          )}
-        >
+        <span className="font-display text-sm font-extrabold leading-none tracking-tight">
           GG
         </span>
       </span>
       <span
         className={cn(
-          "font-display text-[1.15rem] font-semibold tracking-[-0.02em]",
+          "font-display text-[1.25rem] font-extrabold tracking-[-0.04em]",
           invert ? "text-paper" : "text-ink",
         )}
       >

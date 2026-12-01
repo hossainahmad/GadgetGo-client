@@ -66,13 +66,17 @@ export function BookingStatusSelect({
       <SelectTrigger
         size="sm"
         disabled={busy}
-        className="h-7 min-w-[7.5rem] font-mono text-[10px] uppercase tracking-[0.08em]"
+        className="h-9 min-w-[9rem] text-sm font-medium"
         aria-label="Booking status"
       >
         {busy ? (
           <Loader2 className="size-3 animate-spin" />
         ) : (
-          <SelectValue />
+          <SelectValue>
+            {(value) =>
+              BOOKING_STATUS_LABELS[value as BookingStatus] ?? String(value)
+            }
+          </SelectValue>
         )}
       </SelectTrigger>
       <SelectContent>

@@ -53,8 +53,8 @@ function Stars({ rating }: { rating: number }) {
           key={index}
           className={
             index < rating
-              ? "size-3.5 fill-signal text-signal"
-              : "size-3.5 text-border"
+              ? "size-4 fill-signal text-signal"
+              : "size-4 text-border"
           }
           strokeWidth={1.5}
         />
@@ -67,33 +67,32 @@ export function ReviewsSection({ reviews }: { reviews: Review[] }) {
   const items = reviews.length >= 4 ? reviews : FALLBACK_REVIEWS;
 
   return (
-    <section className="border-y border-border bg-card">
-      <div className="container-gg py-20 md:py-28">
+    <section className="border-y border-border bg-[#f4f2ec]">
+      <div className="container-gg py-20 md:py-24">
         <SectionHeading
-          index="06"
           overline="Customer reviews"
           title="Renters who stopped buying."
           description="Real feedback from customers who booked through GadgetGo."
         />
 
-        <RevealGroup className="mt-10 grid gap-px border border-border bg-border md:grid-cols-2">
+        <RevealGroup className="mt-10 grid gap-5 md:grid-cols-2">
           {items.slice(0, 4).map((review) => (
             <RevealItem key={review.id}>
-              <figure className="flex h-full flex-col gap-4 bg-card p-6">
+              <figure className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
                 <Stars rating={review.rating} />
-                <blockquote className="text-[0.92rem] leading-relaxed text-ink/80">
+                <blockquote className="text-base leading-relaxed text-ink/80">
                   “{review.comment}”
                 </blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 border-t border-border pt-4">
-                  <span className="grid size-8 place-items-center border border-border bg-paper font-mono text-[10px] font-medium uppercase text-ink">
+                <figcaption className="mt-auto flex items-center gap-3 border-t border-border pt-5">
+                  <span className="grid size-10 place-items-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
                     {review.name.slice(0, 2)}
                   </span>
                   <span>
-                    <span className="block text-[0.85rem] font-medium text-ink">
+                    <span className="block text-sm font-semibold text-ink">
                       {review.name}
                     </span>
                     {review.role ? (
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                      <span className="block text-xs text-steel">
                         {review.role}
                       </span>
                     ) : null}

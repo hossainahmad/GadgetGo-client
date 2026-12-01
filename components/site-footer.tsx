@@ -12,12 +12,12 @@ function XLogo({ className }: { className?: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="grain relative mt-24 bg-ink text-paper">
-      <div className="container-gg relative py-16">
+    <footer className="mt-24 border-t border-border bg-white">
+      <div className="container-gg py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <Logo invert />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
+            <Logo />
+            <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-steel">
               A rental marketplace for professional equipment. Verified owners,
               transparent pricing, secure payments.
             </p>
@@ -26,22 +26,20 @@ export function SiteFooter() {
               target="_blank"
               rel="noreferrer noopener"
               aria-label="GadgetGo on X"
-              className="mt-6 inline-flex size-9 items-center justify-center border border-paper/20 text-paper/70 transition-colors hover:border-signal hover:text-signal"
+              className="mt-6 inline-flex size-10 items-center justify-center rounded-full border border-border text-steel transition-colors hover:border-ink hover:text-ink"
             >
               <XLogo className="size-3.5" />
             </a>
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/40">
-              Platform
-            </p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-ink">Platform</p>
+            <ul className="mt-4 space-y-3">
               {MAIN_NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-paper/70 transition-colors hover:text-signal"
+                    className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -51,15 +49,13 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/40">
-              Categories
-            </p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-ink">Categories</p>
+            <ul className="mt-4 space-y-3">
               {CATEGORIES.map((category) => (
                 <li key={category}>
                   <Link
                     href={`/equipment?category=${category}`}
-                    className="text-sm text-paper/70 transition-colors hover:text-signal"
+                    className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                   >
                     {CATEGORY_LABELS[category]}
                   </Link>
@@ -69,22 +65,20 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/40">
-              Account
-            </p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-ink">Account</p>
+            <ul className="mt-4 space-y-3">
               <li>
                 <Link
                   href="/login"
-                  className="text-sm text-paper/70 transition-colors hover:text-signal"
+                  className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                 >
-                  Login
+                  Log in
                 </Link>
               </li>
               <li>
                 <Link
                   href="/register"
-                  className="text-sm text-paper/70 transition-colors hover:text-signal"
+                  className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                 >
                   Create account
                 </Link>
@@ -92,7 +86,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/dashboard/customer/rentals"
-                  className="text-sm text-paper/70 transition-colors hover:text-signal"
+                  className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                 >
                   My rentals
                 </Link>
@@ -100,7 +94,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/dashboard/owner/add-equipment"
-                  className="text-sm text-paper/70 transition-colors hover:text-signal"
+                  className="text-[0.95rem] text-steel transition-colors hover:text-ink"
                 >
                   List your equipment
                 </Link>
@@ -109,11 +103,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-paper/15 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
-            © {new Date().getFullYear()} GadgetGo — All rights reserved
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-steel">
+            © {new Date().getFullYear()} GadgetGo. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper/40">
+          <p className="text-sm text-steel">
             Built with Next.js · Express · MongoDB · Stripe
           </p>
         </div>

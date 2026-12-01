@@ -14,8 +14,8 @@ export default async function OwnerOverviewPage() {
 
   if (!data) {
     return (
-      <div className="border border-dashed border-border bg-card px-6 py-16 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+      <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+        <p className="text-base font-semibold text-ink">
           Analytics unavailable
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
@@ -28,17 +28,17 @@ export default async function OwnerOverviewPage() {
 
   return (
     <div>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-3">
         <div>
           <p className="overline">Owner dashboard</p>
           <h1 className="heading-display mt-2">Business overview</h1>
-          <p className="mt-2 max-w-xl text-sm text-steel">
+          <p className="mt-2 max-w-xl text-base text-steel">
             How your listings and rentals are performing, month by month.
           </p>
         </div>
         <Link
           href="/dashboard/owner/add-equipment"
-          className={`${buttonVariants({ size: "lg" })} h-9 font-mono text-[10px] uppercase tracking-[0.1em]`}
+          className={buttonVariants({ size: "lg" })}
         >
           + Add equipment
         </Link>
@@ -46,7 +46,7 @@ export default async function OwnerOverviewPage() {
 
       <section
         aria-label="Business totals"
-        className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+        className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         <StatCard
           label="Total earnings"
@@ -72,12 +72,12 @@ export default async function OwnerOverviewPage() {
         />
       </section>
 
-      <section className="mt-4 border border-border bg-card p-5">
+      <section className="mt-4 card-gg p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-sm font-semibold text-ink">
+          <h2 className="font-display text-base font-bold text-ink">
             Monthly earnings
           </h2>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-steel">
+          <span className="text-sm font-medium text-ink">
             Last 12 months
           </span>
         </div>

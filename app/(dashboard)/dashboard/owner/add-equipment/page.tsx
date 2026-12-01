@@ -6,10 +6,10 @@ export const metadata: Metadata = { title: "Add equipment" };
 export default function AddEquipmentPage() {
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Owner dashboard</p>
         <h1 className="heading-display mt-2">Add equipment</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           List a unit for rent. It stays private until an admin approves it.
         </p>
       </header>

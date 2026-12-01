@@ -50,30 +50,27 @@ export function ProfileForm({ user }: { user: SessionUser }) {
   return (
     <form onSubmit={handleSubmit} className="mt-6 max-w-xl space-y-5">
       <div className="space-y-1.5">
-        <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+        <Label htmlFor="name" className="text-sm font-medium text-ink">
           Full name
         </Label>
         <Input
           id="name"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="h-10"
           required
         />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+        <Label htmlFor="email" className="text-sm font-medium text-ink">
           Email
         </Label>
-        <Input id="email" value={user.email} disabled className="h-10 bg-muted" />
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
-          Email cannot be changed
-        </p>
+        <Input id="email" value={user.email} disabled className="bg-muted" />
+        <p className="text-sm text-steel">Email cannot be changed</p>
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="image" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+        <Label htmlFor="image" className="text-sm font-medium text-ink">
           Profile image URL
         </Label>
         <Input
@@ -82,12 +79,11 @@ export function ProfileForm({ user }: { user: SessionUser }) {
           value={image}
           onChange={(event) => setImage(event.target.value)}
           placeholder="https://i.ibb.co/…"
-          className="h-10"
         />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="phone" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+        <Label htmlFor="phone" className="text-sm font-medium text-ink">
           Phone number
         </Label>
         <Input
@@ -95,12 +91,11 @@ export function ProfileForm({ user }: { user: SessionUser }) {
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
           placeholder="+880 1XXX XXXXXX"
-          className="h-10"
         />
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="address" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+        <Label htmlFor="address" className="text-sm font-medium text-ink">
           Address
         </Label>
         <Textarea
@@ -115,7 +110,7 @@ export function ProfileForm({ user }: { user: SessionUser }) {
       <Button
         type="submit"
         size="lg"
-        className="h-10 font-mono text-[11px] uppercase tracking-[0.1em]"
+        className="h-11 text-base"
         disabled={saving}
       >
         {saving ? "Saving…" : "Save changes"}

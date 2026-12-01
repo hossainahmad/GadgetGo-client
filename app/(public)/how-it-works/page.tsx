@@ -33,13 +33,13 @@ const FAQ = [
 export default function HowItWorksPage() {
   return (
     <>
-      <section className="border-b border-border bg-card">
+      <section>
         <div className="container-gg py-16 md:py-20">
           <p className="overline">How it works</p>
           <h1 className="heading-display mt-3 max-w-2xl">
             From search to site in about two minutes.
           </h1>
-          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-steel">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-steel">
             GadgetGo exists because renting professional equipment should not
             involve three phone calls and a bank transfer. Here is the whole
             process.
@@ -49,17 +49,20 @@ export default function HowItWorksPage() {
 
       <HowItWorksSection />
 
-      <section className="border-t border-border">
+      <section className="border-t border-border bg-white">
         <div className="container-gg py-16 md:py-20">
           <p className="overline">Common questions</p>
           <h2 className="heading-display mt-3">Details worth knowing</h2>
-          <dl className="mt-8 max-w-3xl border-t border-border">
+          <dl className="mt-8 max-w-3xl">
             {FAQ.map((item) => (
-              <div key={item.question} className="border-b border-border py-6">
-                <dt className="font-display text-[1rem] font-medium text-ink">
+              <div
+                key={item.question}
+                className="border-b border-border py-6 first:border-t"
+              >
+                <dt className="font-display text-lg font-bold text-ink">
                   {item.question}
                 </dt>
-                <dd className="mt-2 text-[0.9rem] leading-relaxed text-steel">
+                <dd className="mt-2 text-base leading-relaxed text-steel">
                   {item.answer}
                 </dd>
               </div>

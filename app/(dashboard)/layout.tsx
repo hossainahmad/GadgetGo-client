@@ -11,7 +11,9 @@ export default async function DashboardLayout({
   const data = await apiServerSafe<{ user: SessionUser }>("/session/me");
 
   if (!data) {
-    redirect("/login?redirect=/dashboard");
+    // `expired` stops the proxy from bouncing a stale-but-unexpired cookie
+    // straight back to the dashboard, which would loop forever.
+    redirect("/login?redirect=/dashboard&expired=1");
   }
 
   return <DashboardShell user={data.user}>{children}</DashboardShell>;

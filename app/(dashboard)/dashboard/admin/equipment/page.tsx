@@ -28,10 +28,10 @@ export default async function AdminEquipmentPage() {
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Admin dashboard</p>
         <h1 className="heading-display mt-2">All equipment</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           {pendingCount > 0
             ? `${pendingCount} listing${pendingCount === 1 ? "" : "s"} waiting for review.`
             : "No listings are waiting for review."}{" "}
@@ -39,7 +39,7 @@ export default async function AdminEquipmentPage() {
         </p>
       </header>
 
-      <div className="mt-6 overflow-x-auto border border-border bg-card">
+      <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
         <Table>
           <TableHeader>
             <TableRow>
@@ -69,7 +69,7 @@ export default async function AdminEquipmentPage() {
                     >
                       {item.name}
                     </Link>
-                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                    <span className="mt-1 block text-sm text-steel">
                       {item.location}
                     </span>
                   </TableCell>
@@ -92,7 +92,7 @@ export default async function AdminEquipmentPage() {
                     <div className="flex items-center justify-end gap-3">
                       <Link
                         href={`/dashboard/admin/equipment/${item.id}/edit`}
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:text-signal"
+                        className="text-xs font-medium text-ink hover:text-signal"
                       >
                         Update
                       </Link>

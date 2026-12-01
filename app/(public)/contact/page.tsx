@@ -36,7 +36,7 @@ export default function ContactPage() {
         <div>
           <p className="overline">Contact</p>
           <h1 className="heading-display mt-3">Talk to a human.</h1>
-          <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-steel">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-steel">
             Questions about a booking, a listing that was rejected, or a payment
             that looks wrong — reach us through any of these channels.
           </p>
@@ -44,18 +44,18 @@ export default function ContactPage() {
           <dl className="mt-10 border-t border-border">
             {CHANNELS.map((channel) => (
               <div key={channel.label} className="border-b border-border py-5">
-                <dt className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-                  <channel.icon className="size-3.5" />
+                <dt className="flex items-center gap-2 text-sm font-semibold text-steel">
+                  <channel.icon className="size-4" />
                   {channel.label}
                 </dt>
-                <dd className="mt-1.5 text-[0.95rem] text-ink">{channel.value}</dd>
-                <dd className="mt-0.5 text-[0.8rem] text-steel">{channel.hint}</dd>
+                <dd className="mt-1.5 text-base text-ink">{channel.value}</dd>
+                <dd className="mt-0.5 text-sm text-steel">{channel.hint}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="border border-border bg-card p-6 md:p-8">
+        <div className="card-gg p-6 md:p-8">
           <p className="overline">Send a message</p>
           <ContactForm />
         </div>

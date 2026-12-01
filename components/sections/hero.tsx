@@ -3,14 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const STATS = [
   { value: "1,200+", label: "Items listed" },
   { value: "340", label: "Verified owners" },
-  { value: "4.8", label: "Avg. rating" },
+  { value: "4.8", label: "Average rating" },
   { value: "24h", label: "Approval time" },
 ];
 
@@ -27,16 +27,28 @@ export function Hero() {
         };
 
   return (
-    <section className="grain relative overflow-hidden bg-ink text-paper">
-      <div className="container-gg relative grid gap-12 py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-24">
+    <section className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-32 -top-48 size-[34rem] rounded-full bg-signal/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 bottom-0 size-[26rem] rounded-full bg-amber/10 blur-3xl"
+      />
+
+      <div className="container-gg relative grid gap-14 py-14 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-20">
         <div className="lg:col-span-7">
-          <motion.p {...fade(0)} className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/50">
-            01 — Equipment rental marketplace
-          </motion.p>
+          <motion.div {...fade(0)}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[0.82rem] font-semibold text-ink shadow-sm">
+              <span className="size-1.5 rounded-full bg-signal" />
+              Equipment rental, without the paperwork
+            </span>
+          </motion.div>
 
           <motion.h1
             {...fade(0.08)}
-            className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.03em]"
+            className="mt-6 font-display text-[clamp(2.7rem,5.6vw,4.5rem)] font-extrabold leading-[1.01] tracking-[-0.045em] text-ink"
           >
             Rent the gear
             <br />
@@ -47,7 +59,7 @@ export function Hero() {
 
           <motion.p
             {...fade(0.16)}
-            className="mt-6 max-w-lg text-[0.98rem] leading-relaxed text-paper/65"
+            className="mt-6 max-w-xl text-lg leading-relaxed text-steel"
           >
             Cameras, excavators, generators, drones. Book professional equipment
             from verified owners by the day, week, or month — pay securely and
@@ -59,15 +71,15 @@ export function Hero() {
               href="/equipment"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "h-11 gap-2 px-5 font-mono text-[11px] uppercase tracking-[0.1em]",
+                "h-12 gap-2 px-6 text-base",
               )}
             >
               Browse equipment
-              <ArrowRight className="size-3.5" />
+              <ArrowRight className="size-4" />
             </Link>
             <Link
               href="/register"
-              className="inline-flex h-11 items-center border border-paper/25 px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-paper transition-colors hover:border-signal hover:text-signal"
+              className="inline-flex h-12 items-center rounded-full border border-border bg-white px-6 text-base font-medium text-ink shadow-sm transition-colors hover:border-ink/20 hover:bg-muted"
             >
               List your gear
             </Link>
@@ -75,16 +87,14 @@ export function Hero() {
 
           <motion.dl
             {...fade(0.32)}
-            className="mt-12 grid max-w-xl grid-cols-2 gap-y-6 border-t border-paper/15 pt-6 sm:grid-cols-4"
+            className="mt-12 grid max-w-xl grid-cols-2 gap-y-6 border-t border-border pt-8 sm:grid-cols-4"
           >
             {STATS.map((stat) => (
               <div key={stat.label}>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/40">
-                  {stat.label}
-                </dt>
-                <dd className="tnum mt-1 font-display text-xl font-semibold text-paper">
+                <dd className="tnum font-display text-2xl font-extrabold text-ink">
                   {stat.value}
                 </dd>
+                <dt className="mt-1 text-sm text-steel">{stat.label}</dt>
               </div>
             ))}
           </motion.dl>
@@ -94,47 +104,41 @@ export function Hero() {
           {...fade(0.2)}
           className="relative lg:col-span-5 lg:justify-self-end"
         >
-          <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden border border-paper/20 bg-ink-soft">
+          <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] bg-muted shadow-[0_40px_80px_-40px_rgba(21,24,29,0.45)]">
             <Image
               src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80"
               alt="Professional camera equipment laid out on a workbench"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 420px"
-              className="object-cover opacity-90"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
 
-            <div className="absolute bottom-0 left-0 right-0 border-t border-paper/20 bg-ink/85 p-4">
-              <div className="flex items-center justify-between">
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur">
+              <Star className="size-3.5 fill-signal text-signal" />
+              Featured unit
+            </span>
+
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-4 shadow-lg backdrop-blur">
+              <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">
-                    Featured unit
-                  </p>
-                  <p className="mt-1 font-display text-sm font-medium text-paper">
+                  <p className="text-sm font-semibold text-ink">
                     Sony A7 IV · Mirrorless
+                  </p>
+                  <p className="mt-0.5 text-xs text-steel">
+                    Photography · Downtown Dhaka
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="tnum font-display text-lg font-semibold text-signal">
+                  <p className="tnum font-display text-xl font-extrabold text-ink">
                     $48
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-paper/45">
-                    per day
-                  </p>
+                  <p className="text-xs text-steel">per day</p>
                 </div>
               </div>
             </div>
           </div>
-
-          <span
-            aria-hidden
-            className="absolute -left-3 -top-3 size-16 border-l border-t border-signal/60"
-          />
-          <span
-            aria-hidden
-            className="absolute -bottom-3 -right-3 size-16 border-b border-r border-signal/60"
-          />
         </motion.div>
       </div>
     </section>

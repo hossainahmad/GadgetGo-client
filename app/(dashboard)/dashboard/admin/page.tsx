@@ -12,8 +12,8 @@ export default async function AdminOverviewPage() {
 
   if (!data) {
     return (
-      <div className="border border-dashed border-border bg-card px-6 py-16 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+      <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+        <p className="text-base font-semibold text-ink">
           Analytics unavailable
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
@@ -26,17 +26,17 @@ export default async function AdminOverviewPage() {
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Admin dashboard</p>
         <h1 className="heading-display mt-2">Platform overview</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Live totals across users, listings, bookings, and captured payments.
         </p>
       </header>
 
       <section
         aria-label="Platform totals"
-        className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
         <StatCard
           label="Total revenue"
@@ -62,12 +62,12 @@ export default async function AdminOverviewPage() {
       </section>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-5">
-        <section className="border border-border bg-card p-5 xl:col-span-3">
+        <section className="card-gg p-5 xl:col-span-3">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-sm font-semibold text-ink">
+            <h2 className="font-display text-base font-bold text-ink">
               Revenue
             </h2>
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-steel">
+            <span className="text-sm font-medium text-ink">
               Last 12 months
             </span>
           </div>
@@ -81,12 +81,12 @@ export default async function AdminOverviewPage() {
           </div>
         </section>
 
-        <section className="border border-border bg-card p-5 xl:col-span-2">
+        <section className="card-gg p-5 xl:col-span-2">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-sm font-semibold text-ink">
+            <h2 className="font-display text-base font-bold text-ink">
               Bookings
             </h2>
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-steel">
+            <span className="text-sm font-medium text-ink">
               Per month
             </span>
           </div>

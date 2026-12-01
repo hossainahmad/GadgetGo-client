@@ -5,6 +5,6 @@ import type { SessionUser } from "@/lib/types";
 
 export default async function DashboardIndexPage() {
   const data = await apiServerSafe<{ user: SessionUser }>("/session/me");
-  if (!data) redirect("/login?redirect=/dashboard");
+  if (!data) redirect("/login?redirect=/dashboard&expired=1");
   redirect(DASHBOARD_HOME[data.user.role]);
 }

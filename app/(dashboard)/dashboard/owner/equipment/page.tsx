@@ -24,25 +24,25 @@ export default async function OwnerEquipmentPage() {
 
   return (
     <div>
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-3">
         <div>
           <p className="overline">Owner dashboard</p>
           <h1 className="heading-display mt-2">My equipment</h1>
-          <p className="mt-2 max-w-xl text-sm text-steel">
+          <p className="mt-2 max-w-xl text-base text-steel">
             Everything you have listed, with its review status.
           </p>
         </div>
         <Link
           href="/dashboard/owner/add-equipment"
-          className={`${buttonVariants({ size: "lg" })} h-9 font-mono text-[10px] uppercase tracking-[0.1em]`}
+          className={buttonVariants({ size: "lg" })}
         >
           + Add equipment
         </Link>
       </header>
 
       {items.length === 0 ? (
-        <div className="mt-8 border border-dashed border-border bg-card px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+        <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+          <p className="text-base font-semibold text-ink">
             No listings yet
           </p>
           <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
@@ -51,7 +51,7 @@ export default async function OwnerEquipmentPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto border border-border bg-card">
+        <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
           <Table>
             <TableHeader>
               <TableRow>
@@ -73,7 +73,7 @@ export default async function OwnerEquipmentPage() {
                     >
                       {item.name}
                     </Link>
-                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                    <span className="mt-1 block text-sm text-steel">
                       {item.location}
                     </span>
                   </TableCell>
@@ -93,13 +93,13 @@ export default async function OwnerEquipmentPage() {
                     <div className="flex items-center justify-end gap-3">
                       <Link
                         href={`/dashboard/owner/equipment/${item.id}/edit`}
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:text-signal"
+                        className="text-xs font-medium text-ink hover:text-signal"
                       >
                         Update
                       </Link>
                       <Link
                         href={`/equipment/${item.id}`}
-                        className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel hover:text-ink"
+                        className="text-sm font-semibold text-steel hover:text-ink"
                       >
                         View
                       </Link>

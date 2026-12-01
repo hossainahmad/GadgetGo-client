@@ -54,41 +54,41 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
     <div className="container-gg py-16 md:py-24">
       <div className="mx-auto max-w-lg">
         {state.kind === "loading" ? (
-          <div className="flex flex-col items-center gap-4 border border-border bg-card px-6 py-16 text-center">
+          <div className="flex flex-col items-center gap-4 card-gg px-6 py-16 text-center">
             <Loader2 className="size-6 animate-spin text-signal" />
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+            <p className="text-base font-medium text-ink">
               Confirming your payment…
             </p>
           </div>
         ) : state.kind === "error" ? (
-          <div className="border border-border bg-card px-6 py-16 text-center">
+          <div className="card-gg px-6 py-16 text-center">
             <XCircle className="mx-auto size-8 text-amber" />
-            <h1 className="mt-4 font-display text-xl font-semibold text-ink">
+            <h1 className="mt-4 font-display text-xl font-bold text-ink">
               Payment not confirmed
             </h1>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-steel">
+            <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-steel">
               {state.message}
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <Link
                 href="/dashboard/customer/rentals"
-                className={cn(buttonVariants({ size: "lg" }), "h-9")}
+                className={cn(buttonVariants({ size: "lg" }), "h-11")}
               >
                 My rentals
               </Link>
               <Link
                 href="/equipment"
-                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-9")}
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11")}
               >
                 Browse equipment
               </Link>
             </div>
           </div>
         ) : (
-          <div className="border border-border bg-card">
+          <div className="card-gg">
             <div className="border-b border-border px-6 py-10 text-center">
               <CheckCircle2 className="mx-auto size-9 text-moss" />
-              <h1 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+              <h1 className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-ink">
                 Booking confirmed
               </h1>
               <p className="mt-2 text-sm text-steel">
@@ -97,7 +97,7 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
             </div>
 
             <div className="px-6 py-6">
-              <dl className="space-y-2.5 text-sm">
+              <dl className="space-y-3 text-base">
                 <Row label="Equipment" value={state.booking.equipmentName} />
                 <Row
                   label="Dates"
@@ -106,7 +106,7 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
                 <Row label="Quantity" value={String(state.booking.quantity)} />
                 <Row label="Total" value={formatPrice(state.booking.total, true)} />
                 <div className="flex items-center justify-between pt-2">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+                  <dt className="font-medium text-ink">
                     Payment
                   </dt>
                   <dd>
@@ -114,7 +114,7 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+                  <dt className="font-medium text-ink">
                     Booking
                   </dt>
                   <dd>
@@ -126,13 +126,13 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
               <div className="mt-6 flex gap-3 border-t border-border pt-6">
                 <Link
                   href="/dashboard/customer/rentals"
-                  className={cn(buttonVariants({ size: "lg" }), "h-9 flex-1 justify-center font-mono text-[10px] uppercase tracking-[0.1em]")}
+                  className={cn(buttonVariants({ size: "lg" }), "h-11 flex-1 justify-center text-base")}
                 >
                   View my rentals
                 </Link>
                 <Link
                   href="/equipment"
-                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-9 flex-1 justify-center font-mono text-[10px] uppercase tracking-[0.1em]")}
+                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 flex-1 justify-center text-base")}
                 >
                   Keep browsing
                 </Link>
@@ -148,10 +148,8 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-        {label}
-      </dt>
-      <dd className="text-right text-ink">{value}</dd>
+      <dt className="text-steel">{label}</dt>
+      <dd className="text-right font-medium text-ink">{value}</dd>
     </div>
   );
 }

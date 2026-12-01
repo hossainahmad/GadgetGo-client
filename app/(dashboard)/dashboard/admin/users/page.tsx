@@ -20,16 +20,16 @@ export default async function AdminUsersPage() {
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Admin dashboard</p>
         <h1 className="heading-display mt-2">All users</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Change a user&apos;s role to give them an owner or admin dashboard. Role
           changes apply the next time they sign in.
         </p>
       </header>
 
-      <div className="mt-6 overflow-x-auto border border-border bg-card">
+      <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
         <Table>
           <TableHeader>
             <TableRow>

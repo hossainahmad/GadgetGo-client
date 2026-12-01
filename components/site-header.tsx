@@ -12,6 +12,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -36,17 +37,8 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-paper">
-      <div className="hidden border-b border-border/70 md:block">
-        <div className="container-gg flex h-8 items-center justify-between">
-          <p className="overline">
-            Rent professional gear · Verified owners · Secure payments
-          </p>
-          <p className="overline">Dhaka · Chattogram · Sylhet</p>
-        </div>
-      </div>
-
-      <div className="container-gg flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/85 backdrop-blur-xl">
+      <div className="container-gg flex h-[4.5rem] items-center justify-between gap-6">
         <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -60,14 +52,11 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative px-3 py-2 text-sm font-medium text-ink/70 transition-colors hover:text-ink",
-                  active && "text-ink",
+                  "rounded-full px-4 py-2 text-[0.95rem] font-medium text-ink/65 transition-colors hover:bg-muted hover:text-ink",
+                  active && "bg-accent text-accent-foreground",
                 )}
               >
                 {item.label}
-                {active ? (
-                  <span className="absolute inset-x-3 -bottom-[21px] h-0.5 bg-signal" />
-                ) : null}
               </Link>
             );
           })}
@@ -75,39 +64,41 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           {loading ? (
-            <Skeleton className="h-9 w-24 rounded-md" />
+            <Skeleton className="h-11 w-28 rounded-full" />
           ) : user ? (
             <>
               <Link
                 href={DASHBOARD_HOME[user.role]}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "hidden font-mono text-[11px] uppercase tracking-[0.08em] sm:inline-flex",
+                  "hidden sm:inline-flex",
                 )}
               >
                 Dashboard
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-signal"
+                  className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2"
                   aria-label="Account menu"
                 >
-                  <Avatar className="size-9 border border-border">
+                  <Avatar className="size-10 border border-border">
                     <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                    <AvatarFallback className="bg-ink font-mono text-[11px] text-paper">
+                    <AvatarFallback className="bg-ink text-xs font-semibold text-white">
                       {initials(user.name)}
                     </AvatarFallback>
                   </Avatar>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel className="flex flex-col gap-0.5">
-                    <span className="text-sm font-medium text-ink">
-                      {user.name}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-                      {user.role}
-                    </span>
-                  </DropdownMenuLabel>
+                <DropdownMenuContent align="end" className="w-60">
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="flex flex-col gap-0.5 px-2.5 py-2">
+                      <span className="text-sm font-semibold text-ink">
+                        {user.name}
+                      </span>
+                      <span className="text-xs font-medium capitalize text-steel">
+                        {user.role}
+                      </span>
+                    </DropdownMenuLabel>
+                  </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     render={<Link href={DASHBOARD_HOME[user.role]} />}
@@ -137,17 +128,14 @@ export function SiteHeader() {
                 href="/login"
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "lg" }),
-                  "hidden text-sm sm:inline-flex",
+                  "hidden sm:inline-flex",
                 )}
               >
-                Login
+                Log in
               </Link>
               <Link
                 href="/register"
-                className={cn(
-                  buttonVariants({ variant: "default", size: "lg" }),
-                  "font-mono text-[11px] uppercase tracking-[0.08em]",
-                )}
+                className={buttonVariants({ variant: "default", size: "lg" })}
               >
                 Get started
               </Link>
@@ -167,7 +155,7 @@ export function SiteHeader() {
             >
               <Menu className="size-5" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[85vw] max-w-sm bg-paper">
+            <SheetContent side="right" className="w-[85vw] max-w-sm bg-white">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex flex-col gap-1 px-4 pt-14">
                 {MAIN_NAV.map((item) => (
@@ -175,7 +163,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="border-b border-border py-3 font-display text-lg font-medium text-ink"
+                    className="rounded-xl px-3 py-3 font-display text-lg font-semibold text-ink transition-colors hover:bg-muted"
                   >
                     {item.label}
                   </Link>
@@ -201,7 +189,7 @@ export function SiteHeader() {
                         onClick={() => setMobileOpen(false)}
                         className={buttonVariants({ variant: "outline", size: "lg" })}
                       >
-                        Login
+                        Log in
                       </Link>
                       <Link
                         href="/register"

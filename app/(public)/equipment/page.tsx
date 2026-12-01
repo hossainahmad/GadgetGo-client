@@ -68,25 +68,25 @@ export default async function EquipmentPage({
   };
 
   return (
-    <div className="container-gg py-12 md:py-16">
-      <header className="border-b border-border pb-8">
+    <div className="container-gg py-10 md:py-14">
+      <header className="pb-8">
         <p className="overline">Equipment catalogue</p>
-        <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h1 className="heading-display">All equipment</h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-steel">
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-steel">
               Every listing here has been reviewed and approved. Availability is
               checked against real overlapping bookings, not just stock counts.
             </p>
           </div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-steel">
+          <p className="w-fit rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-steel">
             {total} result{total === 1 ? "" : "s"}
             {totalPages > 1 ? ` · page ${page} of ${totalPages}` : ""}
           </p>
         </div>
       </header>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[260px_1fr]">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
         <EquipmentFilters key={query.toString()} initial={filters} />
 
         <div>
@@ -113,7 +113,7 @@ export default async function EquipmentPage({
                   ) : (
                     <span />
                   )}
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-steel">
+                  <p className="text-base font-semibold text-ink">
                     {page} / {totalPages}
                   </p>
                   {page < totalPages ? (
@@ -130,11 +130,11 @@ export default async function EquipmentPage({
               ) : null}
             </>
           ) : (
-            <div className="border border-dashed border-border bg-card px-6 py-20 text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+            <div className="card-gg px-6 py-20 text-center">
+              <p className="text-sm font-semibold text-ink">
                 No equipment matched
               </p>
-              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-steel">
+              <p className="mx-auto mt-2 max-w-sm text-base leading-relaxed text-steel">
                 Try widening the price range, clearing the category filter, or
                 searching for a different location.
               </p>

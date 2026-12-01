@@ -13,10 +13,10 @@ import {
 } from "recharts";
 import { formatPrice } from "@/lib/format";
 
-const INK = "#0e1116";
-const SIGNAL = "#ff4d1c";
-const GRID = "#dfdcd4";
-const STEEL = "#6b7178";
+const INK = "#15181d";
+const SIGNAL = "#e8481c";
+const GRID = "#e9e5dc";
+const STEEL = "#6b7280";
 
 export interface MonthlyPoint {
   month: string;
@@ -33,25 +33,24 @@ function monthLabel(month: string) {
 
 const axisTick = {
   fill: STEEL,
-  fontSize: 10,
-  fontFamily: "var(--font-jetbrains)",
+  fontSize: 12,
+  fontFamily: "var(--font-inter)",
 };
 
 const tooltipContentStyle = {
   background: "#ffffff",
   border: `1px solid ${GRID}`,
-  borderRadius: 0,
-  padding: "8px 10px",
-  boxShadow: "none",
-  fontFamily: "var(--font-jetbrains)",
-  fontSize: 11,
+  borderRadius: 12,
+  padding: "10px 12px",
+  boxShadow: "0 12px 32px -16px rgba(21,24,29,0.28)",
+  fontFamily: "var(--font-inter)",
+  fontSize: 12,
 };
 
 const tooltipLabelStyle = {
   color: STEEL,
-  textTransform: "uppercase" as const,
-  letterSpacing: "0.1em",
-  fontSize: 9,
+  fontWeight: 600,
+  fontSize: 12,
 };
 
 export function AnalyticsChart({
@@ -114,7 +113,7 @@ export function AnalyticsChart({
         {kind === "bar" ? (
           <BarChart {...shared}>
             {axes}
-            <Bar dataKey={dataKey} fill={INK} maxBarSize={22} radius={[2, 2, 0, 0]} />
+            <Bar dataKey={dataKey} fill={INK} maxBarSize={22} radius={[4, 4, 0, 0]} />
           </BarChart>
         ) : (
           <AreaChart {...shared}>
@@ -129,7 +128,7 @@ export function AnalyticsChart({
               type="monotone"
               dataKey={dataKey}
               stroke={SIGNAL}
-              strokeWidth={1.5}
+              strokeWidth={2}
               fill={`url(#gg-fill-${dataKey})`}
               activeDot={{ r: 3, fill: SIGNAL, stroke: "#ffffff" }}
             />

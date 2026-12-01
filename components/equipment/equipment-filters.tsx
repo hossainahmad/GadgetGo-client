@@ -89,166 +89,183 @@ export function EquipmentFilters({ initial }: { initial: FilterState }) {
 
   return (
     <aside className={cn("lg:sticky lg:top-24", pending && "opacity-70")}>
-      <div className="flex items-center justify-between border-b border-border pb-3">
-        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">
-          <SlidersHorizontal className="size-3.5" />
-          Filters
-        </p>
-        {activeCount > 0 ? (
-          <button
-            type="button"
-            onClick={reset}
-            className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-steel hover:text-signal"
-          >
-            <X className="size-3" />
-            Clear ({activeCount})
-          </button>
-        ) : null}
-      </div>
-
-      <form
-        className="mt-4 space-y-5"
-        onSubmit={(event) => {
-          event.preventDefault();
-          apply({ search: state.search });
-        }}
-      >
-        <div className="space-y-1.5">
-          <Label htmlFor="search" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Search
-          </Label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-steel" />
-            <Input
-              id="search"
-              value={state.search}
-              onChange={(event) => setState({ ...state, search: event.target.value })}
-              placeholder="Name, brand, or location"
-              className="h-9 pl-8"
-            />
-          </div>
+      <div className="card-gg p-5">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <SlidersHorizontal className="size-4" />
+            Filters
+          </p>
+          {activeCount > 0 ? (
+            <button
+              type="button"
+              onClick={reset}
+              className="flex items-center gap-1 text-xs font-semibold text-steel transition-colors hover:text-signal"
+            >
+              <X className="size-3" />
+              Clear ({activeCount})
+            </button>
+          ) : null}
         </div>
 
-        <div className="space-y-1.5">
-          <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Category
-          </Label>
-          <Select
-            value={state.category}
-            onValueChange={(value) => apply({ category: value as string })}
-          >
-            <SelectTrigger className="h-9 w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL}>All categories</SelectItem>
-              {CATEGORIES.map((category: Category) => (
-                <SelectItem key={category} value={category}>
-                  {CATEGORY_LABELS[category]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-1.5">
-          <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Rental type
-          </Label>
-          <Select
-            value={state.rentalType}
-            onValueChange={(value) => apply({ rentalType: value as string })}
-          >
-            <SelectTrigger className="h-9 w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL}>Any period</SelectItem>
-              {RENTAL_TYPES.map((type: RentalType) => (
-                <SelectItem key={type} value={type}>
-                  {RENTAL_TYPE_LABELS[type]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="space-y-1.5">
-          <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Price range (USD)
-          </Label>
-          <div className="flex items-center gap-2">
-            <Input
-              type="number"
-              min={0}
-              inputMode="numeric"
-              placeholder="Min"
-              value={state.minPrice}
-              onChange={(event) =>
-                setState({ ...state, minPrice: event.target.value })
-              }
-              onBlur={() => apply({ minPrice: state.minPrice })}
-              className="h-9"
-            />
-            <span className="text-steel">–</span>
-            <Input
-              type="number"
-              min={0}
-              inputMode="numeric"
-              placeholder="Max"
-              value={state.maxPrice}
-              onChange={(event) =>
-                setState({ ...state, maxPrice: event.target.value })
-              }
-              onBlur={() => apply({ maxPrice: state.maxPrice })}
-              className="h-9"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Availability
-          </Label>
-          <Select
-            value={state.available}
-            onValueChange={(value) => apply({ available: value as string })}
-          >
-            <SelectTrigger className="h-9 w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL}>Any</SelectItem>
-              <SelectItem value="true">In stock only</SelectItem>
-              <SelectItem value="false">Fully booked</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <Button type="submit" size="lg" className="h-9 w-full font-mono text-[10px] uppercase tracking-[0.1em]">
-          Apply search
-        </Button>
-      </form>
-
-      <div className="mt-6 space-y-1.5 border-t border-border pt-4">
-        <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-          Sort by
-        </Label>
-        <Select
-          value={state.sort}
-          onValueChange={(value) => apply({ sort: value as SortOption })}
+        <form
+          className="mt-5 space-y-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            apply({ search: state.search });
+          }}
         >
-          <SelectTrigger className="h-9 w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {SORT_OPTIONS.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          <div className="space-y-2">
+            <Label htmlFor="search" className="text-sm font-medium text-ink">
+              Search
+            </Label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-steel" />
+              <Input
+                id="search"
+                value={state.search}
+                onChange={(event) => setState({ ...state, search: event.target.value })}
+                placeholder="Name, brand, or location"
+                className="pl-10"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-ink">Category</Label>
+            <Select
+              value={state.category}
+              onValueChange={(value) => apply({ category: value as string })}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue>
+                  {(value) =>
+                    value === ALL
+                      ? "All categories"
+                      : CATEGORY_LABELS[value as Category]
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>All categories</SelectItem>
+                {CATEGORIES.map((category: Category) => (
+                  <SelectItem key={category} value={category}>
+                    {CATEGORY_LABELS[category]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-ink">Rental type</Label>
+            <Select
+              value={state.rentalType}
+              onValueChange={(value) => apply({ rentalType: value as string })}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue>
+                  {(value) =>
+                    value === ALL
+                      ? "Any period"
+                      : RENTAL_TYPE_LABELS[value as RentalType]
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Any period</SelectItem>
+                {RENTAL_TYPES.map((type: RentalType) => (
+                  <SelectItem key={type} value={type}>
+                    {RENTAL_TYPE_LABELS[type]}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-ink">
+              Price range (USD)
+            </Label>
+            <div className="flex items-center gap-2">
+              <Input
+                type="number"
+                min={0}
+                inputMode="numeric"
+                placeholder="Min"
+                value={state.minPrice}
+                onChange={(event) =>
+                  setState({ ...state, minPrice: event.target.value })
+                }
+                onBlur={() => apply({ minPrice: state.minPrice })}
+              />
+              <span className="text-steel">–</span>
+              <Input
+                type="number"
+                min={0}
+                inputMode="numeric"
+                placeholder="Max"
+                value={state.maxPrice}
+                onChange={(event) =>
+                  setState({ ...state, maxPrice: event.target.value })
+                }
+                onBlur={() => apply({ maxPrice: state.maxPrice })}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-sm font-medium text-ink">Availability</Label>
+            <Select
+              value={state.available}
+              onValueChange={(value) => apply({ available: value as string })}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue>
+                  {(value) =>
+                    value === ALL
+                      ? "Any"
+                      : value === "true"
+                        ? "In stock only"
+                        : "Fully booked"
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Any</SelectItem>
+                <SelectItem value="true">In stock only</SelectItem>
+                <SelectItem value="false">Fully booked</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <Button type="submit" size="lg" className="w-full">
+            Apply search
+          </Button>
+        </form>
+
+        <div className="mt-6 space-y-2 border-t border-border pt-5">
+          <Label className="text-sm font-medium text-ink">Sort by</Label>
+          <Select
+            value={state.sort}
+            onValueChange={(value) => apply({ sort: value as SortOption })}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue>
+                {(value) =>
+                  SORT_OPTIONS.find((option) => option.value === value)?.label ??
+                  "Recently added"
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              {SORT_OPTIONS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
     </aside>
   );

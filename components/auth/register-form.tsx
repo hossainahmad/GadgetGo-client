@@ -95,7 +95,7 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
     <div>
       <p className="overline">Create account</p>
       <h1 className="heading-display mt-2">Start renting in minutes</h1>
-      <p className="mt-2 text-sm text-steel">
+      <p className="mt-3 text-base text-steel">
         Already registered?{" "}
         <Link
           href={redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : "/login"}
@@ -107,7 +107,7 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4" noValidate>
         <div className="space-y-1.5">
-          <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="name" className="text-sm font-medium text-ink">
             Full name
           </Label>
           <Input
@@ -116,12 +116,11 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Ayesha Rahman"
-            className="h-10"
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="email" className="text-sm font-medium text-ink">
             Email
           </Label>
           <Input
@@ -132,13 +131,12 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="h-10"
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="photo" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-            Photo URL <span className="normal-case tracking-normal text-steel/70">(optional)</span>
+          <Label htmlFor="photo" className="text-sm font-medium text-ink">
+            Photo URL <span className="font-normal text-steel">(optional)</span>
           </Label>
           <Input
             id="photo"
@@ -146,12 +144,11 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             value={photo}
             onChange={(event) => setPhoto(event.target.value)}
             placeholder="https://i.ibb.co/…"
-            className="h-10"
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="password" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="password" className="text-sm font-medium text-ink">
             Password
           </Label>
           <Input
@@ -162,13 +159,12 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="••••••••"
-            className="h-10"
           />
           <ul className="mt-2 space-y-1">
             {rules.map((rule) => (
               <li
                 key={rule.label}
-                className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                className={`flex items-center gap-1.5 text-sm font-medium ${
                   rule.passes ? "text-moss" : "text-steel"
                 }`}
               >
@@ -180,7 +176,7 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="confirm" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="confirm" className="text-sm font-medium text-ink">
             Confirm password
           </Label>
           <Input
@@ -191,24 +187,23 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             value={confirm}
             onChange={(event) => setConfirm(event.target.value)}
             placeholder="••••••••"
-            className="h-10"
           />
           {touched && confirm.length > 0 && !matches ? (
-            <p className="text-[11px] text-rust">Passwords do not match</p>
+            <p className="text-sm text-rust">Passwords do not match</p>
           ) : null}
         </div>
 
         <Button
           type="submit"
           size="lg"
-          className="h-10 w-full font-mono text-[11px] uppercase tracking-[0.1em]"
+          className="h-12 w-full text-base"
           disabled={!canSubmit}
         >
           {loading ? "Creating account…" : "Create account"}
         </Button>
       </form>
 
-      <p className="mt-6 text-[11px] leading-relaxed text-steel">
+      <p className="mt-6 text-base leading-relaxed text-steel">
         New accounts start as a <span className="font-medium text-ink">Customer</span>.
         Ask an admin to upgrade you to an Owner account before listing equipment.
       </p>

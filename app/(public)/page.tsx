@@ -51,16 +51,15 @@ export default async function HomePage() {
 
 function FeaturedSection({ items }: { items: Equipment[] }) {
   return (
-    <section className="container-gg py-20 md:py-28">
+    <section className="container-gg py-20 md:py-24">
       <SectionHeading
-        index="01"
         overline="Featured equipment"
         title="Six units, ready to book."
         description="A rotating selection from approved listings. Availability is live — if you can see it, you can reserve it."
         action={
           <Link
             href="/equipment"
-            className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink underline-offset-4 hover:text-signal hover:underline"
+            className="text-[0.95rem] font-semibold text-ink underline-offset-4 transition-colors hover:text-signal"
           >
             View all →
           </Link>
@@ -76,17 +75,17 @@ function FeaturedSection({ items }: { items: Equipment[] }) {
           ))}
         </RevealGroup>
       ) : (
-        <div className="mt-10 border border-dashed border-border bg-card px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+        <div className="card-gg mt-10 px-6 py-16 text-center">
+          <p className="text-sm font-semibold text-ink">
             No approved listings yet
           </p>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-steel">
+          <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-steel">
             Once owners list equipment and an admin approves it, the six newest
             approved items appear here automatically.
           </p>
           <Link
             href="/register"
-            className={`${buttonVariants({ size: "lg" })} mt-6 font-mono text-[11px] uppercase tracking-[0.1em]`}
+            className={`${buttonVariants({ size: "lg" })} mt-6`}
           >
             Be the first to list
           </Link>

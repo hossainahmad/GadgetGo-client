@@ -10,9 +10,7 @@ import {
 } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { buttonVariants } from "@/components/ui/button";
 import { CATEGORY_LABELS, type Category } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 const CATEGORY_ICONS: Record<Category, React.ElementType> = {
   construction: HardHat,
@@ -36,45 +34,38 @@ export function CategoriesSection() {
   const categories = Object.keys(CATEGORY_LABELS) as Category[];
 
   return (
-    <section className="container-gg py-20 md:py-28">
+    <section className="container-gg py-20 md:py-24">
       <SectionHeading
-        index="02"
         overline="Browse by category"
         title="Six categories. One trusted source."
         description="Every listing is reviewed before it goes live, so what you book is what shows up."
         action={
           <Link
             href="/equipment"
-            className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink underline-offset-4 hover:text-signal hover:underline"
+            className="text-[0.95rem] font-semibold text-ink underline-offset-4 transition-colors hover:text-signal"
           >
             All equipment →
           </Link>
         }
       />
 
-      <RevealGroup className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((category, index) => {
+      <RevealGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((category) => {
           const Icon = CATEGORY_ICONS[category];
           return (
             <RevealItem key={category}>
               <Link
                 href={`/equipment?category=${category}`}
-                className="group flex h-full flex-col justify-between gap-8 bg-card p-6 transition-colors hover:bg-paper"
+                className="card-gg group flex h-full flex-col justify-between gap-10 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(21,24,29,0.05),0_24px_48px_-24px_rgba(21,24,29,0.28)]"
               >
-                <div className="flex items-start justify-between">
-                  <Icon
-                    className="size-5 text-ink/60 transition-colors group-hover:text-signal"
-                    strokeWidth={1.6}
-                  />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <span className="grid size-12 place-items-center rounded-2xl bg-accent text-signal transition-colors group-hover:bg-signal group-hover:text-white">
+                  <Icon className="size-6" strokeWidth={1.6} />
+                </span>
                 <div>
-                  <h3 className="font-display text-[1.05rem] font-semibold tracking-[-0.01em] text-ink">
+                  <h3 className="font-display text-lg font-bold text-ink">
                     {CATEGORY_LABELS[category]}
                   </h3>
-                  <p className="mt-1.5 text-[0.82rem] leading-relaxed text-steel">
+                  <p className="mt-1.5 text-base leading-relaxed text-steel">
                     {CATEGORY_BLURBS[category]}
                   </p>
                 </div>
@@ -108,42 +99,39 @@ const BENEFITS = [
 
 export function WhyChooseSection() {
   return (
-    <section className="bg-ink text-paper">
-      <div className="container-gg py-20 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <section className="container-gg py-10 md:py-14">
+      <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-white md:px-12 md:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-signal/20 blur-3xl"
+        />
+        <div className="relative grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45">
-              03 — Why GadgetGo
+            <p className="text-[0.82rem] font-semibold text-signal">
+              Why GadgetGo
             </p>
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
-              Built for people who
-              <br />
-              actually use the gear.
+            <h2 className="mt-3 font-display text-[clamp(1.9rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.035em]">
+              Built for people who actually use the gear.
             </h2>
-            <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-paper/55">
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-white/60">
               We built the marketplace we wanted as renters: clear specs, honest
               availability, and a checkout that does not fight you.
             </p>
           </div>
 
-          <div className="lg:col-span-8">
-            <dl className="border-t border-paper/15">
-              {BENEFITS.map((benefit, index) => (
-                <Reveal key={benefit.title} delay={index * 0.05}>
-                  <div className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-paper/15 py-6 md:grid-cols-[3rem_14rem_1fr] md:gap-6">
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
-                      {String(index + 1).padStart(2, "0")}
-                    </dt>
-                    <dt className="font-display text-[0.98rem] font-medium text-paper">
-                      {benefit.title}
-                    </dt>
-                    <dd className="col-span-2 text-[0.88rem] leading-relaxed text-paper/55 md:col-span-1">
-                      {benefit.body}
-                    </dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {BENEFITS.map((benefit, index) => (
+              <Reveal key={benefit.title} delay={index * 0.05}>
+                <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 className="font-display text-base font-bold text-white">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-white/60">
+                    {benefit.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>
@@ -168,25 +156,24 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section className="container-gg py-20 md:py-28">
+    <section className="container-gg py-20 md:py-24">
       <SectionHeading
-        index="04"
         overline="How it works"
         title="Three steps from search to site."
         description="No phone calls, no waiting for a callback. The whole flow takes about two minutes."
       />
 
-      <RevealGroup className="mt-12 grid gap-8 md:grid-cols-3">
+      <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
         {STEPS.map((step, index) => (
           <RevealItem key={step.title}>
-            <div className="relative border-t border-border pt-6">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
-                Step {String(index + 1).padStart(2, "0")}
+            <div className="card-gg h-full p-6">
+              <span className="grid size-11 place-items-center rounded-full bg-accent font-display text-base font-extrabold text-signal">
+                {index + 1}
               </span>
-              <h3 className="mt-3 font-display text-xl font-semibold tracking-[-0.01em] text-ink">
+              <h3 className="mt-5 font-display text-xl font-bold text-ink">
                 {step.title}
               </h3>
-              <p className="mt-2 text-[0.9rem] leading-relaxed text-steel">
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-steel">
                 {step.body}
               </p>
             </div>
@@ -201,30 +188,34 @@ export function OwnerCtaSection() {
   return (
     <section className="container-gg pb-4">
       <Reveal>
-        <div className="grain relative overflow-hidden border border-ink bg-ink px-6 py-12 text-paper md:px-12 md:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-signal px-6 py-12 text-white md:px-12 md:py-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-white/15 blur-2xl"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-ink/10 blur-2xl"
+          />
           <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45">
-                05 — For owners
+              <p className="text-[0.82rem] font-semibold text-white/75">
+                For owners
               </p>
-              <h2 className="mt-3 max-w-xl font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
-                Your equipment sits idle 300 days a year.
-                <span className="text-signal"> Change that.</span>
+              <h2 className="mt-3 max-w-xl font-display text-[clamp(1.8rem,2.8vw,2.5rem)] font-bold leading-[1.08] tracking-[-0.035em]">
+                Your equipment sits idle 300 days a year. Change that.
               </h2>
-              <p className="mt-3 max-w-lg text-[0.9rem] leading-relaxed text-paper/55">
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-white/80">
                 List it once, set your rate, and let the marketplace handle
                 discovery, payments, and receipts. You approve every booking.
               </p>
             </div>
             <Link
               href="/register"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 shrink-0 px-6 font-mono text-[11px] uppercase tracking-[0.1em]",
-              )}
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-ink shadow-sm transition-transform hover:-translate-y-0.5"
             >
               Start listing
-              <ArrowRight className="ml-2 size-3.5" />
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>

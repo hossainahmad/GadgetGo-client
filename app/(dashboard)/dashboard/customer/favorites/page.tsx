@@ -6,10 +6,10 @@ export const metadata: Metadata = { title: "Favorites" };
 export default function FavoritesPage() {
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Customer dashboard</p>
         <h1 className="heading-display mt-2">Favourites</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Equipment you saved for later. Saved items are stored against your account.
         </p>
       </header>

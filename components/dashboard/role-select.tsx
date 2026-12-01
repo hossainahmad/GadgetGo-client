@@ -44,8 +44,12 @@ export function RoleSelect({ user }: { user: SessionUser }) {
     <div className="flex items-center gap-2">
       {busy ? <Loader2 className="size-3.5 animate-spin text-steel" /> : null}
       <Select value={role} onValueChange={change} disabled={busy}>
-        <SelectTrigger className="h-8 w-[130px] font-mono text-[10px] uppercase tracking-[0.1em]">
-          <SelectValue />
+        <SelectTrigger className="h-9 w-[150px] text-sm font-medium">
+          <SelectValue>
+            {(value) => (
+              <span className="capitalize">{String(value)}</span>
+            )}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {ROLES.map((option) => (

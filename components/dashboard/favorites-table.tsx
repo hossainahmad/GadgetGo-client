@@ -69,16 +69,16 @@ export function FavoritesTable() {
 
   if (items.length === 0) {
     return (
-      <div className="mt-8 border border-dashed border-border bg-card px-6 py-16 text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+      <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+        <p className="text-base font-semibold text-ink">
           Nothing saved yet
         </p>
-        <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
+        <p className="mx-auto mt-2 max-w-sm text-base leading-relaxed text-steel">
           Tap “Save” on any equipment page to keep it here for later.
         </p>
         <Link
           href="/equipment"
-          className="mt-6 inline-flex h-9 items-center border border-ink px-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:bg-ink hover:text-paper"
+          className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-5 text-base font-semibold text-white transition-colors hover:bg-signal"
         >
           Browse equipment
         </Link>
@@ -87,7 +87,7 @@ export function FavoritesTable() {
   }
 
   return (
-    <div className="mt-6 overflow-x-auto border border-border bg-card">
+    <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
       <Table>
         <TableHeader>
           <TableRow>
@@ -108,7 +108,7 @@ export function FavoritesTable() {
                 >
                   {item.equipment.name}
                 </Link>
-                <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                <span className="mt-1 block text-sm text-steel">
                   {item.equipment.location}
                 </span>
               </TableCell>
@@ -128,7 +128,7 @@ export function FavoritesTable() {
                 <div className="flex items-center justify-end gap-3">
                   <Link
                     href={`/equipment/${item.equipment.id}`}
-                    className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:text-signal"
+                    className="text-sm font-semibold text-ink hover:text-signal"
                   >
                     View
                   </Link>

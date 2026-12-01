@@ -47,8 +47,11 @@ export function proxy(request: NextRequest) {
     payload?.exp !== undefined && payload.exp * 1000 < Date.now();
   const session = payload && !isExpired ? payload : null;
 
-  // A logged-in user should never land on login/register.
-  if (GUEST_ONLY.some((p) => pathname.startsWith(p)) && session) {
+  // A logged-in user should never land on login/register — unless the JWT is
+  // stale (the account was removed or the database changed). In that case the
+  // dashboard layout sends `expired=1`, and redirecting back would loop.
+  const isStale = request.nextUrl.searchParams.has("expired");
+  if (GUEST_ONLY.some((p) => pathname.startsWith(p)) && session && !isStale) {
     const target = DASHBOARD_HOME[session.role ?? "customer"] ?? "/";
     return NextResponse.redirect(new URL(target, request.url));
   }

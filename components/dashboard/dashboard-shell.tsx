@@ -24,7 +24,7 @@ function NavLinks({
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col gap-0.5">
+    <nav className="flex flex-col gap-1">
       {DASHBOARD_NAV[role].map((item) => {
         const active = pathname === item.href;
         return (
@@ -33,10 +33,10 @@ function NavLinks({
             href={item.href}
             onClick={onNavigate}
             className={cn(
-              "border-l-2 px-3 py-2 text-sm transition-colors",
+              "rounded-xl px-3.5 py-2.5 text-[0.95rem] transition-colors",
               active
-                ? "border-signal bg-ink/5 font-medium text-ink"
-                : "border-transparent text-ink/60 hover:border-border hover:text-ink",
+                ? "bg-accent font-semibold text-accent-foreground"
+                : "font-medium text-ink/60 hover:bg-muted hover:text-ink",
             )}
           >
             {item.label}
@@ -65,8 +65,8 @@ export function DashboardShell({
   }
 
   return (
-    <div className="min-h-dvh bg-paper">
-      <header className="sticky top-0 z-30 border-b border-border bg-paper">
+    <div className="min-h-dvh bg-background">
+      <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-xl">
         <div className="flex h-16 items-center justify-between gap-4 px-5 md:px-8">
           <div className="flex items-center gap-4">
             <div className="lg:hidden">
@@ -78,10 +78,12 @@ export function DashboardShell({
                 >
                   <Menu className="size-5" />
                 </SheetTrigger>
-                <SheetContent side="left" className="w-[80vw] max-w-xs bg-paper">
+                <SheetContent side="left" className="w-[80vw] max-w-xs bg-white">
                   <SheetTitle className="sr-only">Dashboard navigation</SheetTitle>
                   <div className="px-4 pt-14">
-                    <p className="overline">{user.role} dashboard</p>
+                    <p className="text-sm font-semibold capitalize text-steel">
+                      {user.role} dashboard
+                    </p>
                     <div className="mt-4">
                       <NavLinks role={user.role} onNavigate={() => setOpen(false)} />
                     </div>
@@ -90,30 +92,28 @@ export function DashboardShell({
               </Sheet>
             </div>
             <Logo />
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-steel md:inline">
-              / {user.role} dashboard
+            <span className="hidden text-sm font-medium capitalize text-steel md:inline">
+              {user.role} dashboard
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/equipment"
-              className="hidden font-mono text-[10px] uppercase tracking-[0.1em] text-steel hover:text-ink sm:inline"
+              className="hidden text-sm font-medium text-steel transition-colors hover:text-ink sm:inline"
             >
               Browse site ↗
             </Link>
-            <div className="flex items-center gap-2 border-l border-border pl-3">
-              <Avatar className="size-8 border border-border">
+            <div className="flex items-center gap-2.5 border-l border-border pl-3">
+              <Avatar className="size-9 border border-border">
                 <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                <AvatarFallback className="bg-ink font-mono text-[10px] text-paper">
+                <AvatarFallback className="bg-ink text-xs font-semibold text-white">
                   {initials(user.name)}
                 </AvatarFallback>
               </Avatar>
               <div className="hidden leading-tight sm:block">
-                <p className="text-xs font-medium text-ink">{user.name}</p>
-                <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-steel">
-                  {user.role}
-                </p>
+                <p className="text-sm font-semibold text-ink">{user.name}</p>
+                <p className="text-xs capitalize text-steel">{user.role}</p>
               </div>
             </div>
             <Button
@@ -129,14 +129,16 @@ export function DashboardShell({
       </header>
 
       <div className="flex">
-        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 border-r border-border px-4 py-6 lg:block">
-          <p className="overline px-3">{user.role} dashboard</p>
+        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 border-r border-border px-3 py-6 lg:block">
+          <p className="px-3.5 text-sm font-semibold capitalize text-steel">
+            {user.role} dashboard
+          </p>
           <div className="mt-4">
             <NavLinks role={user.role} />
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 px-5 py-8 md:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-5 py-8 md:px-8 lg:px-10">{children}</main>
       </div>
     </div>
   );

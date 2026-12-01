@@ -18,10 +18,10 @@ export default async function EditEquipmentPage({
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Owner dashboard</p>
         <h1 className="heading-display mt-2">Update listing</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Saving changes puts the listing back into the review queue.
         </p>
       </header>

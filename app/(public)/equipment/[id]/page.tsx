@@ -51,12 +51,12 @@ export default async function EquipmentDetailPage({
 
   return (
     <div className="container-gg py-8 md:py-12">
-      <nav className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-        <Link href="/" className="hover:text-ink">
+      <nav className="flex items-center gap-2 text-sm font-medium text-steel">
+        <Link href="/" className="transition-colors hover:text-ink">
           Home
         </Link>
         <span aria-hidden>/</span>
-        <Link href="/equipment" className="hover:text-ink">
+        <Link href="/equipment" className="transition-colors hover:text-ink">
           Equipment
         </Link>
         <span aria-hidden>/</span>
@@ -65,7 +65,7 @@ export default async function EquipmentDetailPage({
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden border border-border bg-muted">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted">
             {equipment.images[0] ? (
               <Image
                 src={equipment.images[0]}
@@ -76,7 +76,7 @@ export default async function EquipmentDetailPage({
                 className="object-cover"
               />
             ) : (
-              <div className="grid h-full place-items-center font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+              <div className="grid h-full place-items-center text-sm font-medium text-steel">
                 No image provided
               </div>
             )}
@@ -87,7 +87,7 @@ export default async function EquipmentDetailPage({
               {equipment.images.slice(1, 5).map((image) => (
                 <div
                   key={image}
-                  className="relative aspect-square overflow-hidden border border-border bg-muted"
+                  className="relative aspect-square overflow-hidden rounded-xl border border-border bg-muted"
                 >
                   <Image
                     src={image}
@@ -102,28 +102,28 @@ export default async function EquipmentDetailPage({
           ) : null}
 
           <section className="mt-10">
-            <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">
+            <h2 className="font-display text-xl font-bold text-ink">
               About this equipment
             </h2>
-            <p className="mt-3 whitespace-pre-line text-[0.92rem] leading-relaxed text-ink/75">
+            <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-ink/75">
               {equipment.description}
             </p>
           </section>
 
           <section className="mt-10">
-            <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">
+            <h2 className="font-display text-xl font-bold text-ink">
               Specifications
             </h2>
             <dl className="mt-3 border-t border-border">
               {specs.map(([label, value]) => (
                 <div
                   key={label}
-                  className="flex items-baseline justify-between gap-4 border-b border-border py-2.5"
+                  className="flex items-baseline justify-between gap-4 border-b border-border py-3"
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+                  <dt className="text-sm text-steel">
                     {label}
                   </dt>
-                  <dd className="text-right text-sm text-ink">{value}</dd>
+                  <dd className="text-right text-sm font-medium text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -131,11 +131,11 @@ export default async function EquipmentDetailPage({
 
           {equipment.terms ? (
             <section className="mt-10">
-              <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">
+              <h2 className="font-display text-xl font-bold text-ink">
                 Rental terms & conditions
               </h2>
-              <div className="mt-3 border-l-2 border-signal bg-card p-4">
-                <p className="whitespace-pre-line text-[0.88rem] leading-relaxed text-ink/70">
+              <div className="mt-3 rounded-xl border border-border bg-white p-5">
+                <p className="whitespace-pre-line text-[0.95rem] leading-relaxed text-ink/70">
                   {equipment.terms}
                 </p>
               </div>
@@ -144,7 +144,7 @@ export default async function EquipmentDetailPage({
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="border border-border bg-card p-6">
+          <div className="card-gg p-6">
             <div className="flex items-start justify-between gap-3">
               <p className="overline">
                 {CATEGORY_LABELS[equipment.category]}
@@ -162,17 +162,17 @@ export default async function EquipmentDetailPage({
               )}
             </div>
 
-            <h1 className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
+            <h1 className="mt-3 font-display text-[clamp(1.6rem,2.4vw,2rem)] font-bold leading-tight text-ink">
               {equipment.name}
             </h1>
 
             <p className="mt-2 text-sm text-steel">{equipment.location}</p>
 
             <div className="mt-5 flex items-end gap-1 border-t border-border pt-5">
-              <p className="tnum font-display text-3xl font-semibold text-ink">
+              <p className="tnum font-display text-3xl font-extrabold text-ink">
                 {formatPrice(equipment.price)}
               </p>
-              <p className="pb-1 font-mono text-[11px] uppercase tracking-[0.1em] text-steel">
+              <p className="pb-1 text-sm font-medium text-steel">
                 {RENTAL_TYPE_SUFFIX[equipment.rentalType]}
               </p>
             </div>
@@ -181,39 +181,39 @@ export default async function EquipmentDetailPage({
               <EquipmentActions equipment={equipment} />
             </div>
 
-            <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-steel">
+            <p className="mt-4 text-base leading-relaxed text-steel">
               Availability is verified against existing bookings before payment.
               A 5% service fee is added at checkout.
             </p>
           </div>
 
           {equipment.owner ? (
-            <div className="mt-4 border border-border bg-card p-6">
+            <div className="card-gg mt-4 p-6">
               <p className="overline">Listed by</p>
               <div className="mt-3 flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center overflow-hidden border border-border bg-ink font-mono text-[11px] text-paper">
+                <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-ink text-xs font-semibold text-white">
                   {equipment.owner.image ? (
                     <Image
                       src={equipment.owner.image}
                       alt={equipment.owner.name}
-                      width={40}
-                      height={40}
-                      className="size-10 object-cover"
+                      width={44}
+                      height={44}
+                      className="size-11 object-cover"
                     />
                   ) : (
                     equipment.owner.name.slice(0, 2).toUpperCase()
                   )}
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-ink">
+                  <p className="text-sm font-semibold text-ink">
                     {equipment.owner.name}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                  <p className="text-xs text-steel">
                     Member since {formatDate(equipment.owner.createdAt ?? new Date())}
                   </p>
                 </div>
               </div>
-              <p className="mt-4 border-t border-border pt-4 text-[0.82rem] leading-relaxed text-steel">
+              <p className="mt-4 border-t border-border pt-4 text-base leading-relaxed text-steel">
                 Every owner is reviewed before their listings go live. Contact
                 details are shared once a booking is confirmed.
               </p>

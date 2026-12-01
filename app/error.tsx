@@ -18,18 +18,14 @@ export default function ErrorBoundary({
   return (
     <div className="container-gg grid min-h-[70dvh] place-items-center py-20">
       <div className="max-w-md text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-rust">
-          Something broke
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-ink">
-          This page could not load
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-steel">
+        <p className="overline">Something broke</p>
+        <h1 className="heading-display mt-3">This page could not load</h1>
+        <p className="mt-3 text-base leading-relaxed text-steel">
           The API may be unavailable, or the request failed unexpectedly. Try
           again — if it keeps happening, check that the server is running.
         </p>
         {error.digest ? (
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+          <p className="mt-3 text-xs font-medium text-steel">
             ref: {error.digest}
           </p>
         ) : null}

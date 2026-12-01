@@ -22,6 +22,8 @@ import {
   CATEGORY_LABELS,
   RENTAL_TYPES,
   RENTAL_TYPE_LABELS,
+  type Category,
+  type RentalType,
 } from "@/lib/constants";
 import type { Equipment } from "@/lib/types";
 
@@ -139,20 +141,20 @@ export function EquipmentForm({
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-6">
-      <fieldset className="space-y-4 border border-border bg-card p-5">
-        <legend className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+      <fieldset className="space-y-4 card-gg p-5">
+        <legend className="px-1 text-sm font-semibold text-ink">
           Basics
         </legend>
 
         <div className="space-y-1.5">
-          <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="name" className="text-sm font-medium text-ink">
             Equipment name
           </Label>
-          <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="h-10" required minLength={3} />
+          <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={3} />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="description" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="description" className="text-sm font-medium text-ink">
             Description
           </Label>
           <Textarea
@@ -168,9 +170,13 @@ export function EquipmentForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">Category</Label>
+            <Label className="text-sm font-medium text-ink">Category</Label>
             <Select value={category} onValueChange={(v) => setCategory(v as string)}>
-              <SelectTrigger className="h-10 w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="h-11 w-full">
+                <SelectValue>
+                  {(value) => CATEGORY_LABELS[value as Category] ?? value}
+                </SelectValue>
+              </SelectTrigger>
               <SelectContent>
                 {CATEGORIES.map((c) => (
                   <SelectItem key={c} value={c}>{CATEGORY_LABELS[c]}</SelectItem>
@@ -180,31 +186,35 @@ export function EquipmentForm({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="location" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="location" className="text-sm font-medium text-ink">
               Location
             </Label>
-            <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} className="h-10" required />
+            <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} required />
           </div>
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 border border-border bg-card p-5">
-        <legend className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+      <fieldset className="space-y-4 card-gg p-5">
+        <legend className="px-1 text-sm font-semibold text-ink">
           Pricing & stock
         </legend>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label htmlFor="price" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="price" className="text-sm font-medium text-ink">
               Price (USD)
             </Label>
-            <Input id="price" type="number" min={1} step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className="h-10" required />
+            <Input id="price" type="number" min={1} step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">Rental type</Label>
+            <Label className="text-sm font-medium text-ink">Rental type</Label>
             <Select value={rentalType} onValueChange={(v) => setRentalType(v as string)}>
-              <SelectTrigger className="h-10 w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="h-11 w-full">
+                <SelectValue>
+                  {(value) => RENTAL_TYPE_LABELS[value as RentalType] ?? value}
+                </SelectValue>
+              </SelectTrigger>
               <SelectContent>
                 {RENTAL_TYPES.map((t) => (
                   <SelectItem key={t} value={t}>{RENTAL_TYPE_LABELS[t]}</SelectItem>
@@ -214,18 +224,24 @@ export function EquipmentForm({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="quantity" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+            <Label htmlFor="quantity" className="text-sm font-medium text-ink">
               Available quantity
             </Label>
-            <Input id="quantity" type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} className="h-10" required />
+            <Input id="quantity" type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} required />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">Condition</Label>
+            <Label className="text-sm font-medium text-ink">Condition</Label>
             <Select value={condition} onValueChange={(v) => setCondition(v as string)}>
-              <SelectTrigger className="h-10 w-full"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="h-11 w-full">
+                <SelectValue>
+                  {(value) => (
+                    <span className="capitalize">{String(value)}</span>
+                  )}
+                </SelectValue>
+              </SelectTrigger>
               <SelectContent>
                 {CONDITIONS.map((c) => (
                   <SelectItem key={c} value={c}>{c}</SelectItem>
@@ -234,18 +250,18 @@ export function EquipmentForm({
             </Select>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="brand" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">Brand</Label>
-            <Input id="brand" value={brand} onChange={(e) => setBrand(e.target.value)} className="h-10" />
+            <Label htmlFor="brand" className="text-sm font-medium text-ink">Brand</Label>
+            <Input id="brand" value={brand} onChange={(e) => setBrand(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="model" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">Model</Label>
-            <Input id="model" value={model} onChange={(e) => setModel(e.target.value)} className="h-10" />
+            <Label htmlFor="model" className="text-sm font-medium text-ink">Model</Label>
+            <Input id="model" value={model} onChange={(e) => setModel(e.target.value)} />
           </div>
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 border border-border bg-card p-5">
-        <legend className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+      <fieldset className="space-y-4 card-gg p-5">
+        <legend className="px-1 text-sm font-semibold text-ink">
           Images
         </legend>
 
@@ -256,7 +272,7 @@ export function EquipmentForm({
               <button
                 type="button"
                 onClick={() => setImages((current) => current.filter((item) => item !== image))}
-                className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full border border-border bg-card text-ink hover:text-rust"
+                className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full card-gg text-ink hover:text-rust"
                 aria-label="Remove image"
               >
                 <X className="size-3" />
@@ -275,7 +291,7 @@ export function EquipmentForm({
             ) : (
               <span className="flex flex-col items-center gap-1">
                 <ImagePlus className="size-5" />
-                <span className="font-mono text-[9px] uppercase tracking-[0.1em]">Add</span>
+                <span className="text-xs font-medium">Add</span>
               </span>
             )}
           </button>
@@ -290,13 +306,13 @@ export function EquipmentForm({
             if (file) void handleFile(file);
           }}
         />
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+        <p className="text-sm font-medium text-ink">
           Up to 6 images · hosted via imgbb
         </p>
       </fieldset>
 
-      <fieldset className="space-y-4 border border-border bg-card p-5">
-        <legend className="px-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+      <fieldset className="space-y-4 card-gg p-5">
+        <legend className="px-1 text-sm font-semibold text-ink">
           Terms
         </legend>
         <Textarea
@@ -312,12 +328,12 @@ export function EquipmentForm({
         <Button
           type="submit"
           size="lg"
-          className="h-10 font-mono text-[11px] uppercase tracking-[0.1em]"
+          className="h-11 text-base"
           disabled={saving}
         >
           {saving ? "Saving…" : initial ? "Update listing" : "Submit for review"}
         </Button>
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+        <p className="text-sm font-medium text-ink">
           {isAdmin
             ? "Admin edits publish immediately"
             : "New and edited listings are reviewed before going live"}

@@ -16,7 +16,7 @@ export function EquipmentActions({ equipment }: { equipment: Equipment }) {
     return (
       <div
         aria-hidden
-        className="h-10 w-full animate-pulse border border-border bg-muted"
+        className="h-12 w-full animate-pulse rounded-full bg-muted"
       />
     );
   }
@@ -25,7 +25,7 @@ export function EquipmentActions({ equipment }: { equipment: Equipment }) {
     return (
       <Link
         href={`/login?redirect=/equipment/${equipment.id}`}
-        className="flex h-10 w-full items-center justify-center border border-ink bg-ink font-mono text-[11px] uppercase tracking-[0.1em] text-paper hover:border-signal hover:bg-signal hover:text-signal-ink"
+        className="flex h-12 w-full items-center justify-center rounded-full bg-ink text-base font-semibold text-white transition-colors hover:bg-signal"
       >
         Sign in to book
       </Link>
@@ -34,11 +34,11 @@ export function EquipmentActions({ equipment }: { equipment: Equipment }) {
 
   if (user.role !== "customer") {
     return (
-      <div className="border border-border bg-muted/50 px-3 py-2.5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+      <div className="rounded-xl bg-muted px-4 py-3">
+        <p className="text-sm font-semibold capitalize text-ink">
           {user.role} preview
         </p>
-        <p className="mt-1 text-xs leading-relaxed text-steel">
+        <p className="mt-1 text-sm leading-relaxed text-steel">
           Booking and favourites are available to customer accounts. You are
           seeing the listing exactly as a customer would.
         </p>
@@ -50,7 +50,7 @@ export function EquipmentActions({ equipment }: { equipment: Equipment }) {
     <div className="flex flex-col gap-2 sm:flex-row">
       <Button
         size="lg"
-        className="h-10 flex-1 font-mono text-[11px] uppercase tracking-[0.1em]"
+        className="h-12 flex-1 text-base"
         onClick={() => setOpen(true)}
         disabled={equipment.quantity <= 0}
       >

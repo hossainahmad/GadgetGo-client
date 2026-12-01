@@ -21,8 +21,8 @@ export default function GlobalError({
           minHeight: "100dvh",
           display: "grid",
           placeItems: "center",
-          background: "#F6F4EF",
-          color: "#0E1116",
+          background: "#faf9f6",
+          color: "#15181d",
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
           padding: "24px",
         }}
@@ -30,19 +30,25 @@ export default function GlobalError({
         <div style={{ maxWidth: "28rem", textAlign: "center" }}>
           <p
             style={{
-              fontFamily: "ui-monospace, monospace",
-              fontSize: "11px",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#A32C1E",
+              fontSize: "13px",
+              fontWeight: 600,
+              color: "#e8481c",
+              margin: 0,
             }}
           >
             Fatal error
           </p>
-          <h1 style={{ fontSize: "1.6rem", margin: "12px 0 8px" }}>
+          <h1
+            style={{
+              fontSize: "1.9rem",
+              lineHeight: 1.1,
+              letterSpacing: "-0.03em",
+              margin: "14px 0 10px",
+            }}
+          >
             GadgetGo failed to start
           </h1>
-          <p style={{ fontSize: "0.9rem", lineHeight: 1.6, color: "#6B7178" }}>
+          <p style={{ fontSize: "1rem", lineHeight: 1.6, color: "#6b7280" }}>
             Reload the page. If the problem persists, the application needs to be
             redeployed.
           </p>
@@ -50,14 +56,14 @@ export default function GlobalError({
             type="button"
             onClick={reset}
             style={{
-              marginTop: "20px",
-              background: "#FF4D1C",
-              color: "#1A0B05",
+              marginTop: "24px",
+              background: "#e8481c",
+              color: "#ffffff",
               border: 0,
-              padding: "10px 20px",
-              fontSize: "11px",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
+              borderRadius: "9999px",
+              padding: "12px 24px",
+              fontSize: "1rem",
+              fontWeight: 600,
               cursor: "pointer",
             }}
           >

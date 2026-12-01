@@ -62,81 +62,81 @@
 }
 
 :root {
-  /* Industrial Spec Sheet */
-  --ink: #0e1116;
-  --ink-soft: #2a3038;
-  --paper: #f6f4ef;
-  --signal: #ff4d1c;
-  --signal-ink: #1a0b05;
-  --steel: #6b7178;
-  --moss: #2f6b4f;
-  --amber: #b4741a;
-  --rust: #a32c1e;
+  /* Warm marketplace palette */
+  --ink: #15181d;
+  --ink-soft: #3c424a;
+  --paper: #ffffff;
+  --signal: #e8481c;
+  --signal-ink: #ffffff;
+  --steel: #6b7280;
+  --moss: #15803d;
+  --amber: #b45309;
+  --rust: #dc2626;
 
-  --background: #f6f4ef;
-  --foreground: #0e1116;
+  --background: #faf9f6;
+  --foreground: #15181d;
   --card: #ffffff;
-  --card-foreground: #0e1116;
+  --card-foreground: #15181d;
   --popover: #ffffff;
-  --popover-foreground: #0e1116;
-  --primary: #ff4d1c;
-  --primary-foreground: #1a0b05;
-  --secondary: #edeae2;
-  --secondary-foreground: #0e1116;
-  --muted: #edeae2;
-  --muted-foreground: #6b7178;
-  --accent: #edeae2;
-  --accent-foreground: #0e1116;
-  --destructive: #a32c1e;
-  --border: #dfdcd4;
-  --input: #dfdcd4;
-  --ring: #ff4d1c;
+  --popover-foreground: #15181d;
+  --primary: #e8481c;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f0ea;
+  --secondary-foreground: #15181d;
+  --muted: #f2f0ea;
+  --muted-foreground: #6b7280;
+  --accent: #fdf0ea;
+  --accent-foreground: #b13711;
+  --destructive: #dc2626;
+  --border: #e9e5dc;
+  --input: #e0dcd2;
+  --ring: #e8481c;
 
-  --chart-1: #ff4d1c;
-  --chart-2: #0e1116;
-  --chart-3: #2f6b4f;
-  --chart-4: #b4741a;
+  --chart-1: #e8481c;
+  --chart-2: #15181d;
+  --chart-3: #15803d;
+  --chart-4: #b45309;
   --chart-5: #8a9199;
 
-  --radius: 0.5rem;
+  --radius: 0.875rem;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #0e1116;
-  --sidebar-primary: #ff4d1c;
-  --sidebar-primary-foreground: #1a0b05;
-  --sidebar-accent: #edeae2;
-  --sidebar-accent-foreground: #0e1116;
-  --sidebar-border: #dfdcd4;
-  --sidebar-ring: #ff4d1c;
+  --sidebar-foreground: #15181d;
+  --sidebar-primary: #e8481c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fdf0ea;
+  --sidebar-accent-foreground: #b13711;
+  --sidebar-border: #e9e5dc;
+  --sidebar-ring: #e8481c;
 }
 
 .dark {
-  --background: #0e1116;
-  --foreground: #f6f4ef;
-  --card: #161b22;
-  --card-foreground: #f6f4ef;
-  --popover: #161b22;
-  --popover-foreground: #f6f4ef;
-  --primary: #ff4d1c;
+  --background: #111317;
+  --foreground: #f7f5f0;
+  --card: #191c21;
+  --card-foreground: #f7f5f0;
+  --popover: #191c21;
+  --popover-foreground: #f7f5f0;
+  --primary: #ff6a3d;
   --primary-foreground: #1a0b05;
-  --secondary: #2a3038;
-  --secondary-foreground: #f6f4ef;
-  --muted: #2a3038;
+  --secondary: #262a31;
+  --secondary-foreground: #f7f5f0;
+  --muted: #262a31;
   --muted-foreground: #9aa1a9;
-  --accent: #2a3038;
-  --accent-foreground: #f6f4ef;
-  --destructive: #e0563f;
-  --border: #2a3038;
-  --input: #2a3038;
-  --ring: #ff4d1c;
-  --sidebar: #161b22;
-  --sidebar-foreground: #f6f4ef;
-  --sidebar-primary: #ff4d1c;
+  --accent: #2a201b;
+  --accent-foreground: #ffb79c;
+  --destructive: #f87171;
+  --border: #2c3038;
+  --input: #2c3038;
+  --ring: #ff6a3d;
+  --sidebar: #191c21;
+  --sidebar-foreground: #f7f5f0;
+  --sidebar-primary: #ff6a3d;
   --sidebar-primary-foreground: #1a0b05;
-  --sidebar-accent: #2a3038;
-  --sidebar-accent-foreground: #f6f4ef;
-  --sidebar-border: #2a3038;
-  --sidebar-ring: #ff4d1c;
+  --sidebar-accent: #2a201b;
+  --sidebar-accent-foreground: #ffb79c;
+  --sidebar-border: #2c3038;
+  --sidebar-ring: #ff6a3d;
 }
 
 @layer base {
@@ -146,9 +146,21 @@
   html {
     @apply font-sans;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    letter-spacing: -0.025em;
   }
   ::selection {
     background: var(--signal);
@@ -157,36 +169,30 @@
 }
 
 @layer components {
-  /* Mono overline used above every section heading: "01 — FEATURED" */
+  /* Small orange label above a section heading. */
   .overline {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-steel;
+    @apply text-[0.82rem] font-semibold leading-none text-signal;
   }
 
   /* Display heading, identical on every page */
   .heading-display {
-    @apply font-display font-semibold tracking-[-0.02em] text-balance;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.1;
+    @apply font-display font-bold text-balance text-ink;
+    letter-spacing: -0.035em;
+    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+    line-height: 1.06;
   }
 
   .container-gg {
-    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
   }
 
   .hairline {
     @apply border-t border-border;
   }
 
-  .grain {
-    position: relative;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Shared elevated surface used by cards and panels. */
+  .card-gg {
+    @apply rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(21,24,29,0.04),0_12px_32px_-16px_rgba(21,24,29,0.16)];
   }
 }
 

@@ -19,7 +19,7 @@ function GoogleButton({ onClick, loading }: { onClick: () => void; loading: bool
       type="button"
       variant="outline"
       size="lg"
-      className="h-10 w-full gap-2 text-sm"
+      className="h-11 w-full gap-2 text-sm"
       onClick={onClick}
       disabled={loading}
     >
@@ -100,7 +100,7 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
     <div>
       <p className="overline">Welcome back</p>
       <h1 className="heading-display mt-2">Sign in to GadgetGo</h1>
-      <p className="mt-2 text-sm text-steel">
+      <p className="mt-3 text-base text-steel">
         New here?{" "}
         <Link
           href={redirectTo ? `/register?redirect=${encodeURIComponent(redirectTo)}` : "/register"}
@@ -112,7 +112,7 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4" noValidate>
         <div className="space-y-1.5">
-          <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="email" className="text-sm font-medium text-ink">
             Email
           </Label>
           <Input
@@ -123,12 +123,11 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="h-10"
           />
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="password" className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+          <Label htmlFor="password" className="text-sm font-medium text-ink">
             Password
           </Label>
           <Input
@@ -139,14 +138,13 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="••••••••"
-            className="h-10"
           />
         </div>
 
         <Button
           type="submit"
           size="lg"
-          className="h-10 w-full font-mono text-[11px] uppercase tracking-[0.1em]"
+          className="h-12 w-full text-base"
           disabled={loading}
         >
           {loading ? "Signing in…" : "Sign in"}
@@ -155,9 +153,7 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
 
       <div className="my-6 flex items-center gap-3">
         <span className="h-px flex-1 bg-border" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
-          or
-        </span>
+        <span className="text-sm text-steel">or</span>
         <span className="h-px flex-1 bg-border" />
       </div>
 

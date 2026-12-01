@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 type BadgeTone = "pending" | "approved" | "rejected" | "paid" | "unpaid" | "neutral";
 
 const TONES: Record<BadgeTone, string> = {
-  pending: "border-amber/30 bg-amber/10 text-amber",
-  approved: "border-moss/30 bg-moss/10 text-moss",
-  paid: "border-moss/30 bg-moss/10 text-moss",
-  rejected: "border-rust/30 bg-rust/10 text-rust",
+  pending: "border-amber/20 bg-amber/10 text-amber",
+  approved: "border-moss/20 bg-moss/10 text-moss",
+  paid: "border-moss/20 bg-moss/10 text-moss",
+  rejected: "border-rust/20 bg-rust/10 text-rust",
   unpaid: "border-border bg-muted text-steel",
   neutral: "border-border bg-muted text-steel",
 };
@@ -38,7 +38,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em]",
+        "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold capitalize",
         TONES[tone],
         className,
       )}

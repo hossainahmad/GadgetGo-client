@@ -21,31 +21,31 @@ export default async function MyRentalsPage() {
 
   return (
     <div>
-      <header className="border-b border-border pb-5">
+      <header className="pb-3">
         <p className="overline">Customer dashboard</p>
         <h1 className="heading-display mt-2">My rentals</h1>
-        <p className="mt-2 max-w-xl text-sm text-steel">
+        <p className="mt-2 max-w-xl text-base text-steel">
           Every booking you have made, with its payment and fulfilment status.
         </p>
       </header>
 
       {items.length === 0 ? (
-        <div className="mt-8 border border-dashed border-border bg-card px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
+        <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+          <p className="text-base font-semibold text-ink">
             No rentals yet
           </p>
-          <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
+          <p className="mx-auto mt-2 max-w-sm text-base leading-relaxed text-steel">
             Once you book equipment it will appear here with its receipt and status.
           </p>
           <Link
             href="/equipment"
-            className="mt-6 inline-flex h-9 items-center border border-ink px-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ink hover:bg-ink hover:text-paper"
+            className="mt-6 inline-flex h-11 items-center rounded-full bg-ink px-5 text-base font-semibold text-white transition-colors hover:bg-signal"
           >
             Browse equipment
           </Link>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto border border-border bg-card">
+        <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
           <Table>
             <TableHeader>
               <TableRow>
@@ -67,7 +67,7 @@ export default async function MyRentalsPage() {
                     >
                       {booking.equipmentName}
                     </Link>
-                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.1em] text-steel">
+                    <span className="mt-1 block text-sm text-steel">
                       {booking.quantity} unit{booking.quantity === 1 ? "" : "s"} ·{" "}
                       {booking.durationUnits} {booking.rentalType.replace("ly", "")}
                       {booking.durationUnits === 1 ? "" : "s"}

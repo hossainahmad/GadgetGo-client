@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
@@ -9,7 +9,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const display = Bricolage_Grotesque({
+const display = Manrope({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",

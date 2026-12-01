@@ -32,7 +32,7 @@ export function ContactForm() {
       <div className="space-y-1.5">
         <Label
           htmlFor="contact-name"
-          className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
+          className="text-sm font-medium text-ink"
         >
           Name
         </Label>
@@ -41,14 +41,13 @@ export function ContactForm() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Your name"
-          className="h-10"
           required
         />
       </div>
       <div className="space-y-1.5">
         <Label
           htmlFor="contact-email"
-          className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
+          className="text-sm font-medium text-ink"
         >
           Email
         </Label>
@@ -58,14 +57,13 @@ export function ContactForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
-          className="h-10"
           required
         />
       </div>
       <div className="space-y-1.5">
         <Label
           htmlFor="contact-message"
-          className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel"
+          className="text-sm font-medium text-ink"
         >
           Message
         </Label>
@@ -81,7 +79,7 @@ export function ContactForm() {
       <Button
         type="submit"
         size="lg"
-        className="h-10 w-full font-mono text-[11px] uppercase tracking-[0.1em]"
+        className="h-12 w-full text-base"
       >
         Send message
       </Button>

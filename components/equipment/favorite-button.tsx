@@ -79,7 +79,7 @@ export function FavoriteButton({ equipmentId }: { equipmentId: string }) {
       size="lg"
       onClick={toggle}
       disabled={busy || pending}
-      className="h-10 gap-2"
+      className="h-12 gap-2 px-5 text-base"
       aria-pressed={saved}
     >
       {busy || pending ? (
