@@ -28,7 +28,7 @@ export function EquipmentCard({
         className,
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <div className="relative aspect-square overflow-hidden bg-muted">
         {cover ? (
           <Image
             src={cover}
