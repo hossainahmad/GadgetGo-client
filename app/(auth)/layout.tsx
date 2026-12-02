@@ -7,22 +7,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-dvh bg-background lg:grid-cols-[1.05fr_1fr]">
-      <div className="flex flex-col px-5 py-8 md:px-12">
-        <div className="flex items-center justify-between">
-          <Logo />
-          <Link
-            href="/"
-            className="text-sm font-medium text-steel transition-colors hover:text-ink"
-          >
-            ← Back to site
-          </Link>
-        </div>
-        <div className="flex flex-1 items-center justify-center py-10">
-          <div className="w-full max-w-md">{children}</div>
-        </div>
-      </div>
-
+    <div className="grid min-h-dvh bg-background lg:grid-cols-[1fr_1.05fr]">
       <div className="hidden p-6 lg:block">
         <aside className="relative flex h-full flex-col justify-between overflow-hidden rounded-[2rem] bg-ink p-12 text-white">
           <div
@@ -66,6 +51,21 @@ export default function AuthLayout({
             ))}
           </dl>
         </aside>
+      </div>
+
+      <div className="flex flex-col px-5 py-8 md:px-12">
+        <div className="flex items-center justify-between">
+          <Logo />
+          <Link
+            href="/"
+            className="text-sm font-medium text-steel transition-colors hover:text-ink"
+          >
+            ← Back to site
+          </Link>
+        </div>
+        <div className="flex flex-1 items-center justify-center py-10">
+          <div className="w-full max-w-md">{children}</div>
+        </div>
       </div>
     </div>
   );
