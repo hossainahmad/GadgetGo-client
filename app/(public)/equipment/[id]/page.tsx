@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EquipmentActions } from "@/components/equipment/equipment-actions";
+import { EquipmentGallery } from "@/components/equipment/equipment-gallery";
 import { StatusBadge } from "@/components/status-badge";
 import { apiServerSafe } from "@/lib/api";
 import {
@@ -65,41 +66,10 @@ export default async function EquipmentDetailPage({
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted">
-            {equipment.images[0] ? (
-              <Image
-                src={equipment.images[0]}
-                alt={equipment.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-cover"
-              />
-            ) : (
-              <div className="grid h-full place-items-center text-sm font-medium text-steel">
-                No image provided
-              </div>
-            )}
-          </div>
-
-          {equipment.images.length > 1 ? (
-            <div className="mt-3 grid grid-cols-4 gap-3">
-              {equipment.images.slice(1, 5).map((image) => (
-                <div
-                  key={image}
-                  className="relative aspect-square overflow-hidden rounded-xl border border-border bg-muted"
-                >
-                  <Image
-                    src={image}
-                    alt={`${equipment.name} detail`}
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          ) : null}
+          <EquipmentGallery
+            images={equipment.images}
+            name={equipment.name}
+          />
 
           <section className="mt-10">
             <h2 className="font-display text-xl font-bold text-ink">
