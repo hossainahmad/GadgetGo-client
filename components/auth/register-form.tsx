@@ -160,19 +160,6 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             onChange={(event) => setPassword(event.target.value)}
             placeholder="••••••••"
           />
-          <ul className="mt-2 space-y-1">
-            {rules.map((rule) => (
-              <li
-                key={rule.label}
-                className={`flex items-center gap-1.5 text-sm font-medium ${
-                  rule.passes ? "text-moss" : "text-steel"
-                }`}
-              >
-                <span aria-hidden>{rule.passes ? "✓" : "·"}</span>
-                {rule.label}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="space-y-1.5">
@@ -192,6 +179,20 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
             <p className="text-sm text-rust">Passwords do not match</p>
           ) : null}
         </div>
+
+        <ul className="space-y-1">
+          {rules.map((rule) => (
+            <li
+              key={rule.label}
+              className={`flex items-center gap-1.5 text-sm font-medium ${
+                rule.passes ? "text-moss" : "text-steel"
+              }`}
+            >
+              <span aria-hidden>{rule.passes ? "✓" : "·"}</span>
+              {rule.label}
+            </li>
+          ))}
+        </ul>
 
         <Button
           type="submit"
