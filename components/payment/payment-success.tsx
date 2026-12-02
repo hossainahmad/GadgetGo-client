@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { CheckCircle2, Loader2, ReceiptText, XCircle } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { apiClient } from "@/lib/api";
@@ -92,7 +92,8 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
                 Booking confirmed
               </h1>
               <p className="mt-2 text-sm text-steel">
-                A receipt has been saved to your dashboard.
+                Your payment is confirmed. The invoice is ready to view, print,
+                or save as a PDF.
               </p>
             </div>
 
@@ -123,19 +124,37 @@ export function PaymentSuccess({ sessionId }: { sessionId: string | null }) {
                 </div>
               </dl>
 
-              <div className="mt-6 flex gap-3 border-t border-border pt-6">
+              <div className="mt-6 space-y-3 border-t border-border pt-6">
                 <Link
-                  href="/dashboard/customer/rentals"
-                  className={cn(buttonVariants({ size: "lg" }), "h-11 flex-1 justify-center text-base")}
+                  href={`/invoice/${state.booking.id}`}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "h-11 w-full justify-center gap-2 text-base",
+                  )}
                 >
-                  View my rentals
+                  <ReceiptText className="size-4" />
+                  View invoice
                 </Link>
-                <Link
-                  href="/equipment"
-                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 flex-1 justify-center text-base")}
-                >
-                  Keep browsing
-                </Link>
+                <div className="flex gap-3">
+                  <Link
+                    href="/dashboard/customer/rentals"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "h-11 flex-1 justify-center text-base",
+                    )}
+                  >
+                    My rentals
+                  </Link>
+                  <Link
+                    href="/equipment"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "h-11 flex-1 justify-center text-base",
+                    )}
+                  >
+                    Keep browsing
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

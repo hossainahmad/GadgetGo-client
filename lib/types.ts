@@ -87,6 +87,28 @@ export interface Quote {
   available: number;
 }
 
+export interface BookingPayment {
+  id: string;
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+  reference: string;
+  paidAt: string | null;
+}
+
+export interface InvoiceCustomer {
+  name: string;
+  email: string;
+  phone: string | null;
+  address: string | null;
+}
+
+export interface BookingInvoice {
+  item: Booking;
+  customer: InvoiceCustomer | null;
+  payment: BookingPayment | null;
+}
+
 export interface Paginated<T> {
   items: T[];
   page: number;

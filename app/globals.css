@@ -218,3 +218,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Invoice printing: white paper, sensible margins, exact badge colours. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

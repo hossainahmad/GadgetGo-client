@@ -55,6 +55,7 @@ export default async function MyRentalsPage() {
                 <TableHead className="text-right">Total</TableHead>
                 <TableHead>Payment</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead className="text-right">Invoice</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -87,6 +88,18 @@ export default async function MyRentalsPage() {
                   </TableCell>
                   <TableCell>
                     <StatusBadge value={booking.bookingStatus} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {booking.paymentStatus === "paid" ? (
+                      <Link
+                        href={`/invoice/${booking.id}`}
+                        className="text-sm font-medium text-signal hover:underline"
+                      >
+                        View
+                      </Link>
+                    ) : (
+                      <span className="text-sm text-steel">—</span>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

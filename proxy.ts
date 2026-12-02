@@ -60,6 +60,7 @@ export function proxy(request: NextRequest) {
   const needsAuth =
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/payment/success") ||
+    pathname.startsWith("/invoice") ||
     isEquipmentDetail;
 
   if (needsAuth && !session) {
@@ -88,5 +89,6 @@ export const config = {
     "/register",
     "/equipment/:path*",
     "/payment/:path*",
+    "/invoice/:path*",
   ],
 };
