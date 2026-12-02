@@ -19,6 +19,8 @@ import { apiClient, ApiRequestError } from "@/lib/api";
 import { formatPrice, toInputDate } from "@/lib/format";
 import type { Equipment, Quote } from "@/lib/types";
 
+const PERIODS = { daily: "day", weekly: "week", monthly: "month" } as const;
+
 function addDays(date: Date, days: number) {
   const next = new Date(date);
   next.setDate(next.getDate() + days);
@@ -139,7 +141,7 @@ export function BookingDialog({
             {equipment.name}
           </DialogTitle>
           <DialogDescription className="text-base text-steel">
-            {formatPrice(equipment.price)} per {equipment.rentalType.replace("ly", "")} ·
+            {formatPrice(equipment.price)} per {PERIODS[equipment.rentalType]} ·
             {" "}
             {equipment.quantity} in stock
           </DialogDescription>
@@ -250,7 +252,7 @@ export function BookingDialog({
                 <div className="flex justify-between">
                   <dt className="text-steel">
                     {formatPrice(quote.unitPrice)} × {quote.durationUnits}{" "}
-                    {equipment.rentalType.replace("ly", "")}
+                    {PERIODS[equipment.rentalType]}
                     {quote.durationUnits === 1 ? "" : "s"} × {quote.quantity}
                   </dt>
                   <dd className="tnum text-ink">{formatPrice(quote.subtotal)}</dd>

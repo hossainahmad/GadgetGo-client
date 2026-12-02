@@ -38,7 +38,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero featured={featured[0]} />
       <FeaturedSection items={featured} />
       <CategoriesSection />
       <WhyChooseSection />
