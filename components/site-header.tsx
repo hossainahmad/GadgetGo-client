@@ -28,6 +28,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isAuthPage = pathname === "/login" || pathname === "/register";
 
   async function handleLogout() {
     await logout();
@@ -63,7 +64,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {loading ? (
+          {isAuthPage ? null : loading ? (
             <Skeleton className="h-11 w-28 rounded-full" />
           ) : user ? (
             <>
@@ -182,7 +183,7 @@ export function SiteHeader() {
                         Log out
                       </Button>
                     </>
-                  ) : (
+                  ) : isAuthPage ? null : (
                     <>
                       <Link
                         href="/login"
