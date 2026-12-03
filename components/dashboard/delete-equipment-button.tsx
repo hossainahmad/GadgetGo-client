@@ -40,6 +40,7 @@ export function DeleteEquipmentButton({
       size="icon-sm"
       onClick={remove}
       disabled={busy}
+      title={`Delete ${name}`}
       aria-label={`Delete ${name}`}
     >
       {busy ? (

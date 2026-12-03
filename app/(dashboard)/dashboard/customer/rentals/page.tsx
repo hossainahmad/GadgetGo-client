@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SummaryPills } from "@/components/dashboard/summary-pills";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -18,6 +19,11 @@ export const metadata: Metadata = { title: "My rentals" };
 export default async function MyRentalsPage() {
   const data = await apiServerSafe<{ items: Booking[] }>("/bookings/mine");
   const items = data?.items ?? [];
+
+  const active = items.filter((booking) => booking.bookingStatus === "active").length;
+  const completed = items.filter((booking) => booking.bookingStatus === "completed").length;
+  const cancelled = items.filter((booking) => booking.bookingStatus === "cancelled").length;
+  const pending = items.filter((booking) => booking.bookingStatus === "pending").length;
 
   return (
     <div>
@@ -45,67 +51,80 @@ export default async function MyRentalsPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Equipment</TableHead>
-                <TableHead>Rental dates</TableHead>
-                <TableHead>Booked</TableHead>
-                <TableHead className="text-right">Total</TableHead>
-                <TableHead>Payment</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Invoice</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((booking) => (
-                <TableRow key={booking.id}>
-                  <TableCell>
-                    <Link
-                      href={`/equipment/${booking.equipmentId}`}
-                      className="font-medium text-ink hover:text-signal"
-                    >
-                      {booking.equipmentName}
-                    </Link>
-                    <span className="mt-1 block text-sm text-steel">
-                      {booking.quantity} unit{booking.quantity === 1 ? "" : "s"} ·{" "}
-                      {booking.durationUnits} {booking.rentalType.replace("ly", "")}
-                      {booking.durationUnits === 1 ? "" : "s"}
-                    </span>
-                  </TableCell>
-                  <TableCell className="whitespace-nowrap text-sm">
-                    {formatDateRange(booking.startDate, booking.endDate)}
-                  </TableCell>
-                  <TableCell className="whitespace-nowrap text-sm text-steel">
-                    {formatDate(booking.createdAt)}
-                  </TableCell>
-                  <TableCell className="tnum text-right font-medium">
-                    {formatPrice(booking.total, true)}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={booking.paymentStatus} />
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={booking.bookingStatus} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {booking.paymentStatus === "paid" ? (
-                      <Link
-                        href={`/invoice/${booking.id}`}
-                        className="text-sm font-medium text-signal hover:underline"
-                      >
-                        View
-                      </Link>
-                    ) : (
-                      <span className="text-sm text-steel">—</span>
-                    )}
-                  </TableCell>
+        <>
+          <SummaryPills
+            className="mt-6"
+            items={[
+              { label: "All rentals", value: items.length },
+              { label: "Pending", value: pending, tone: "amber" },
+              { label: "Active", value: active, tone: "moss" },
+              { label: "Completed", value: completed },
+              { label: "Cancelled", value: cancelled, tone: "rust" },
+            ]}
+          />
+
+          <div className="mt-4 overflow-x-auto rounded-2xl card-gg">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Equipment</TableHead>
+                  <TableHead>Dates</TableHead>
+                  <TableHead>Total</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Invoice</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {items.map((booking) => (
+                  <TableRow key={booking.id}>
+                    <TableCell>
+                      <Link
+                        href={`/equipment/${booking.equipmentId}`}
+                        className="font-medium text-ink hover:text-signal"
+                      >
+                        {booking.equipmentName}
+                      </Link>
+                      <span className="mt-1 block text-sm text-steel">
+                        {booking.quantity} unit{booking.quantity === 1 ? "" : "s"} ·{" "}
+                        {booking.durationUnits} {booking.rentalType.replace("ly", "")}
+                        {booking.durationUnits === 1 ? "" : "s"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-sm">
+                      {formatDateRange(booking.startDate, booking.endDate)}
+                      <span className="mt-1 block text-sm text-steel">
+                        booked {formatDate(booking.createdAt)}
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      <span className="tnum block font-medium">
+                        {formatPrice(booking.total, true)}
+                      </span>
+                      <span className="mt-1 block">
+                        <StatusBadge value={booking.paymentStatus} />
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <StatusBadge value={booking.bookingStatus} />
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {booking.paymentStatus === "paid" ? (
+                        <Link
+                          href={`/invoice/${booking.id}`}
+                          className="text-sm font-medium text-signal hover:underline"
+                        >
+                          View
+                        </Link>
+                      ) : (
+                        <span className="text-sm text-steel">—</span>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );

@@ -1,19 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DeleteEquipmentButton } from "@/components/dashboard/delete-equipment-button";
-import { StatusBadge } from "@/components/status-badge";
+import { Package } from "lucide-react";
+import { EquipmentList } from "@/components/dashboard/equipment-list";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { apiServerSafe } from "@/lib/api";
-import { CATEGORY_LABELS } from "@/lib/constants";
-import { formatPrice } from "@/lib/format";
 import type { Equipment } from "@/lib/types";
 
 export const metadata: Metadata = { title: "My equipment" };
@@ -21,6 +11,10 @@ export const metadata: Metadata = { title: "My equipment" };
 export default async function OwnerEquipmentPage() {
   const data = await apiServerSafe<{ items: Equipment[] }>("/equipment/mine");
   const items = data?.items ?? [];
+
+  const approved = items.filter((item) => item.status === "approved").length;
+  const pending = items.filter((item) => item.status === "pending").length;
+  const outOfStock = items.filter((item) => item.quantity === 0).length;
 
   return (
     <div>
@@ -42,75 +36,28 @@ export default async function OwnerEquipmentPage() {
 
       {items.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
-          <p className="text-base font-semibold text-ink">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-signal">
+            <Package className="size-5" />
+          </span>
+          <p className="mt-4 text-base font-semibold text-ink">
             No listings yet
           </p>
-          <p className="mx-auto mt-3 max-w-sm text-sm text-steel">
+          <p className="mx-auto mt-2 max-w-sm text-sm text-steel">
             Add your first piece of equipment. An admin reviews it before it
             becomes bookable.
           </p>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Equipment</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead className="text-right">Rate</TableHead>
-                <TableHead className="text-right">Stock</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <Link
-                      href={`/equipment/${item.id}`}
-                      className="font-medium text-ink hover:text-signal"
-                    >
-                      {item.name}
-                    </Link>
-                    <span className="mt-1 block text-sm text-steel">
-                      {item.location}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-sm text-steel">
-                    {CATEGORY_LABELS[item.category]}
-                  </TableCell>
-                  <TableCell className="tnum text-right text-sm">
-                    {formatPrice(item.price)}
-                  </TableCell>
-                  <TableCell className="tnum text-right text-sm">
-                    {item.quantity}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={item.status} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-3">
-                      <Link
-                        href={`/dashboard/owner/equipment/${item.id}/edit`}
-                        className="text-xs font-medium text-ink hover:text-signal"
-                      >
-                        Update
-                      </Link>
-                      <Link
-                        href={`/equipment/${item.id}`}
-                        className="text-sm font-semibold text-steel hover:text-ink"
-                      >
-                        View
-                      </Link>
-                      <DeleteEquipmentButton equipmentId={item.id} name={item.name} />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+        <EquipmentList
+          items={items}
+          variant="owner"
+          summary={[
+            { label: "Listings", value: items.length },
+            { label: "Approved", value: approved, tone: "moss" },
+            { label: "Pending", value: pending, tone: "amber" },
+            { label: "Out of stock", value: outOfStock, tone: "rust" },
+          ]}
+        />
       )}
     </div>
   );

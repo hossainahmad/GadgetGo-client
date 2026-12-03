@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingStatusSelect } from "@/components/dashboard/booking-status-select";
+import { SummaryPills } from "@/components/dashboard/summary-pills";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -18,6 +19,11 @@ export const metadata: Metadata = { title: "My equipment rental" };
 export default async function OwnerRentalsPage() {
   const data = await apiServerSafe<{ items: Booking[] }>("/bookings/owner");
   const items = data?.items ?? [];
+
+  const active = items.filter((booking) => booking.bookingStatus === "active").length;
+  const completed = items.filter((booking) => booking.bookingStatus === "completed").length;
+  const cancelled = items.filter((booking) => booking.bookingStatus === "cancelled").length;
+  const pending = items.filter((booking) => booking.bookingStatus === "pending").length;
 
   return (
     <div>
@@ -39,61 +45,74 @@ export default async function OwnerRentalsPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Customer</TableHead>
-                <TableHead>Equipment</TableHead>
-                <TableHead>Dates</TableHead>
-                <TableHead className="text-right">Qty</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-                <TableHead>Payment</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Manage</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {items.map((booking) => (
-                <TableRow key={booking.id}>
-                  <TableCell>
-                    <span className="font-medium text-ink">
-                      {booking.customer?.name ?? "Customer"}
-                    </span>
-                    <span className="mt-1 block text-sm text-steel">
-                      {booking.contactNumber}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-sm">{booking.equipmentName}</TableCell>
-                  <TableCell className="whitespace-nowrap text-sm">
-                    {formatDateRange(booking.startDate, booking.endDate)}
-                    <span className="mt-1 block text-sm text-steel">
-                      booked {formatDate(booking.createdAt)}
-                    </span>
-                  </TableCell>
-                  <TableCell className="tnum text-right text-sm">{booking.quantity}</TableCell>
-                  <TableCell className="tnum text-right font-medium">
-                    {formatPrice(booking.total, true)}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={booking.paymentStatus} />
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={booking.bookingStatus} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end">
-                      <BookingStatusSelect
-                        bookingId={booking.id}
-                        status={booking.bookingStatus}
-                      />
-                    </div>
-                  </TableCell>
+        <>
+          <SummaryPills
+            className="mt-6"
+            items={[
+              { label: "All rentals", value: items.length },
+              { label: "Pending", value: pending, tone: "amber" },
+              { label: "Active", value: active, tone: "moss" },
+              { label: "Completed", value: completed },
+              { label: "Cancelled", value: cancelled, tone: "rust" },
+            ]}
+          />
+
+          <div className="mt-4 overflow-x-auto rounded-2xl card-gg">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Equipment</TableHead>
+                  <TableHead>Dates</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead className="text-right">Status</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {items.map((booking) => (
+                  <TableRow key={booking.id}>
+                    <TableCell>
+                      <span className="font-medium text-ink">
+                        {booking.customer?.name ?? "Customer"}
+                      </span>
+                      <span className="mt-1 block text-sm text-steel">
+                        {booking.contactNumber}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-sm">
+                      {booking.equipmentName}
+                      <span className="mt-1 block text-sm text-steel">
+                        Qty {booking.quantity}
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap text-sm">
+                      {formatDateRange(booking.startDate, booking.endDate)}
+                      <span className="mt-1 block text-sm text-steel">
+                        booked {formatDate(booking.createdAt)}
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      <span className="tnum block font-medium">
+                        {formatPrice(booking.total, true)}
+                      </span>
+                      <span className="mt-1 block">
+                        <StatusBadge value={booking.paymentStatus} />
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end">
+                        <BookingStatusSelect
+                          bookingId={booking.id}
+                          status={booking.bookingStatus}
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </>
       )}
     </div>
   );

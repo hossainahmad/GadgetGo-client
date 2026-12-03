@@ -1,19 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ApprovalActions } from "@/components/dashboard/approval-actions";
-import { DeleteEquipmentButton } from "@/components/dashboard/delete-equipment-button";
-import { StatusBadge } from "@/components/status-badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Package } from "lucide-react";
+import { EquipmentList } from "@/components/dashboard/equipment-list";
 import { apiServerSafe } from "@/lib/api";
-import { CATEGORY_LABELS } from "@/lib/constants";
-import { formatPrice } from "@/lib/format";
 import type { Equipment } from "@/lib/types";
 
 export const metadata: Metadata = { title: "All equipment" };
@@ -25,6 +13,8 @@ export default async function AdminEquipmentPage() {
   const items = data?.items ?? [];
 
   const pendingCount = items.filter((item) => item.status === "pending").length;
+  const approvedCount = items.filter((item) => item.status === "approved").length;
+  const rejectedCount = items.filter((item) => item.status === "rejected").length;
 
   return (
     <div>
@@ -39,75 +29,30 @@ export default async function AdminEquipmentPage() {
         </p>
       </header>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl card-gg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Equipment</TableHead>
-              <TableHead>Owner</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead className="text-right">Rate</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Decision</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="py-12 text-center text-sm text-steel">
-                  No listings yet.
-                </TableCell>
-              </TableRow>
-            ) : (
-              items.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <Link
-                      href={`/equipment/${item.id}`}
-                      className="font-medium text-ink hover:text-signal"
-                    >
-                      {item.name}
-                    </Link>
-                    <span className="mt-1 block text-sm text-steel">
-                      {item.location}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-sm text-steel">
-                    {item.owner?.name ?? "—"}
-                  </TableCell>
-                  <TableCell className="text-sm text-steel">
-                    {CATEGORY_LABELS[item.category]}
-                  </TableCell>
-                  <TableCell className="tnum text-right text-sm">
-                    {formatPrice(item.price)}
-                  </TableCell>
-                  <TableCell>
-                    <StatusBadge value={item.status} />
-                  </TableCell>
-                  <TableCell>
-                    <ApprovalActions equipment={item} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-3">
-                      <Link
-                        href={`/dashboard/admin/equipment/${item.id}/edit`}
-                        className="text-xs font-medium text-ink hover:text-signal"
-                      >
-                        Update
-                      </Link>
-                      <DeleteEquipmentButton
-                        equipmentId={item.id}
-                        name={item.name}
-                      />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-      </div>
+      {items.length === 0 ? (
+        <div className="mt-8 rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-signal">
+            <Package className="size-5" />
+          </span>
+          <p className="mt-4 text-base font-semibold text-ink">
+            No listings yet
+          </p>
+          <p className="mx-auto mt-2 max-w-sm text-sm text-steel">
+            Owner submissions will appear here for review.
+          </p>
+        </div>
+      ) : (
+        <EquipmentList
+          items={items}
+          variant="admin"
+          summary={[
+            { label: "All listings", value: items.length },
+            { label: "Pending", value: pendingCount, tone: "amber" },
+            { label: "Approved", value: approvedCount, tone: "moss" },
+            { label: "Rejected", value: rejectedCount, tone: "rust" },
+          ]}
+        />
+      )}
     </div>
   );
 }
