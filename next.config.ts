@@ -7,10 +7,9 @@ import type { NextConfig } from "next";
  * server component after a refresh in production. `API_ORIGIN` is server-only
  * (no NEXT_PUBLIC_ prefix) and is read at build time.
  */
-const apiOrigin = (process.env.API_ORIGIN ?? "http://localhost:5000").replace(
-  /\/$/,
-  "",
-);
+const apiOrigin = (
+  process.env.API_ORIGIN ?? "https://gadget-go-server.vercel.app"
+).replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   // Kept off deliberately: this app is almost entirely request-dependent
